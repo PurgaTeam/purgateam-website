@@ -1,0 +1,172 @@
+.project-detail-page.project-detail-page--wtbcr {
+    --project-detail-ink: #1a110b;
+}
+
+.project-detail-page--wtbcr .project-detail-hero__shade {
+    background:
+        radial-gradient(circle at center, rgba(var(--project-detail-accent-rgb), 0.3), transparent 40%),
+        linear-gradient(110deg, rgb(20 13 6 / 28%), rgb(58 33 9 / 76%));
+}
+
+.project-detail-page--wtbcr .project-detail-hero::after {
+    background: linear-gradient(180deg, transparent, var(--project-detail-ink) 82%);
+}
+
+.project-detail-page--wtbcr .project-detail-summary {
+    color: #fff0d1;
+    text-shadow: 0 2px 6px rgb(0 0 0 / 40%);
+}
+
+.wtbcr-features {
+    --wtbcr-yellow: #ffef00;
+    margin-top: 38px;
+    padding: 24px 0 clamp(150px, 23vw, 390px);
+    border-top: 1px solid #0c0805;
+    background: #39464d url("Assets/portrait.png") center bottom / cover no-repeat;
+    font-family: Arimo, Arial, sans-serif;
+}
+
+.wtbcr-features__panel {
+    width: min(94%, 960px);
+    margin-inline: auto;
+    padding: clamp(10px, 2vw, 18px);
+    border: 1px solid #343a3e;
+    background: rgb(225 230 232 / 48%);
+    box-sizing: border-box;
+}
+
+.wtbcr-feature {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas: "title title" "copy shot";
+    gap: 10px 16px;
+    padding-bottom: 14px;
+    margin-bottom: 14px;
+    border-bottom: 1px solid rgb(0 0 0 / 55%);
+}
+
+.wtbcr-feature--reverse {
+    grid-template-areas: "title title" "shot copy";
+    text-align: right;
+}
+
+.wtbcr-feature h2 {
+    grid-area: title;
+    margin: 0;
+    padding: 5px 9px;
+    background: linear-gradient(90deg, rgb(0 0 0 / 72%), transparent 72%);
+    color: #fff373;
+    font: 700 clamp(18px, 2.5vw, 24px)/1.2 Arimo, Arial, sans-serif;
+    text-shadow: 1px 1px 0 #080808;
+}
+
+.wtbcr-feature--reverse h2 {
+    background: linear-gradient(270deg, rgb(0 0 0 / 72%), transparent 72%);
+}
+
+.wtbcr-feature__copy {
+    grid-area: copy;
+    padding: 12px;
+    border: 1px solid #30353a;
+    border-radius: 4px;
+    background: linear-gradient(#505960, #252a2e);
+    color: white;
+    text-align: left;
+}
+
+.wtbcr-features .wtbcr-feature__copy p {
+    margin: 0;
+    padding: 0;
+    color: inherit;
+    font: 400 16px/1.45 Arimo, Arial, sans-serif;
+}
+
+.wtbcr-features .wtbcr-feature__copy p + p {
+    margin-top: 1em;
+}
+
+.wtbcr-feature__closing {
+    text-align: center;
+}
+
+.wtbcr-feature__closing a {
+    color: #fff373;
+    text-underline-offset: 0.15em;
+}
+
+.wtbcr-feature__shot {
+    --cut: clamp(16px, 3vw, 38px);
+    grid-area: shot;
+    align-self: start;
+    display: grid;
+    padding: 1px;
+    background: var(--wtbcr-yellow);
+    clip-path: polygon(var(--cut) 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, 0 100%, 0 var(--cut));
+}
+
+.wtbcr-feature--hard-mode h2 {
+    color: #ff5258;
+}
+
+.wtbcr-feature--hard-mode .wtbcr-feature__copy {
+    border-color: #ff424b;
+    background: linear-gradient(#272727, #080808);
+}
+
+.wtbcr-feature--hard-mode .wtbcr-feature__shot {
+    background: #ff424b;
+}
+
+.wtbcr-feature__shot:has(iframe) {
+    clip-path: none;
+}
+
+.wtbcr-feature__shot :is(img, iframe) {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border: 0;
+    object-fit: cover;
+    clip-path: inherit;
+}
+
+.project-detail-page--wtbcr .project-detail-download:has(.project-platform-list) {
+    --download-bevel: 18px;
+    justify-content: center;
+    background: rgba(var(--project-detail-accent-rgb), 0.9);
+}
+
+.project-detail-page--wtbcr .project-detail-download:has(.project-platform-list)::before {
+    background: var(--project-detail-ink);
+}
+
+.wtbcr-credits-lead {
+    height: clamp(72px, 6vw, 108px);
+    background: var(--project-detail-ink);
+}
+
+.project-detail-page--wtbcr .project-credits {
+    background: linear-gradient(180deg, var(--project-detail-ink) 0%, #382514 52%, var(--project-detail-ink) 100%);
+}
+
+.project-detail-page--wtbcr .project-credits__heading h1,
+.project-detail-page--wtbcr .project-credit__person h2 {
+    color: #fff0d1;
+}
+
+.project-detail-page--wtbcr .project-credit__plane {
+    background: linear-gradient(145deg, rgb(38 25 14 / 28%), rgb(23 15 9 / 18%));
+}
+
+@media (max-width: 700px) {
+    .wtbcr-features {
+        margin-top: 26px;
+    }
+
+    .wtbcr-feature,
+    .wtbcr-feature--reverse {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas: "title" "shot" "copy";
+        text-align: left;
+    }
+}
