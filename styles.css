@@ -7481,7 +7481,7 @@ body.project-lightbox-open {
 
 .projects-page .footer-shell {
     overflow: hidden;
-    background: #14090e;
+    background: #190d16;
 }
 
 .projects-page footer {
@@ -8071,7 +8071,7 @@ section p {
     width: calc(100% + 240px);
     height: 60px;
     pointer-events: none;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 72' preserveAspectRatio='none'%3E%3Cpath d='M0 72L400 0L800 72' fill='none' stroke='%2314090e' stroke-width='5' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 72' preserveAspectRatio='none'%3E%3Cpath d='M0 72L400 0L800 72' fill='none' stroke='%23100816' stroke-width='5' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
     background-position: center top;
     background-repeat: no-repeat;
     background-size: 100% 72px;

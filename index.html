@@ -7,6 +7,7 @@
     <link rel="icon" type="image/png" href="favicon-32x32.png">
     <script>try { if (localStorage.getItem("purgateam-animations") === "off") document.documentElement.classList.add("animations-off"); } catch {} if (window.name === "purgateam-page-transition" && !document.documentElement.classList.contains("animations-off")) document.documentElement.classList.add("page-transition-arriving");</script>
     <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="home.css">
     <script src="script.js" defer></script>
 </head>
 <body class="home-page home-at-top">
@@ -69,34 +70,144 @@
         </section>
         </div>
 
-        <section class="gradient-section home-feed" aria-label="Latest from PurgaTeam">
-            <div class="home-feed__grid">
-                <div class="feed-card-reveal feed-card-reveal--video">
-                    <div class="feed-card-tilt feed-card-tilt--video">
-                        <article class="feed-card feed-card--video">
-                            <header class="feed-card__header">
-                                <h2>Latest Video</h2>
-                            </header>
-
-                            <div class="latest-video">
-                                <div class="latest-video__embed">
-                                    <iframe src="https://www.youtube.com/embed/Zl13s6Kt_XA" title="When The Ballzes Come: Reborn trailer" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-                                </div>
-                            </div>
-                        </article>
+        <section class="gradient-section home-feed" aria-label="From PurgaTeam">
+            <div class="home-editorial">
+                <div class="home-editorial__panel-shadow">
+                <section class="home-editorial__section home-editorial__panel" id="our-creations" aria-labelledby="creations-title">
+                    <div class="home-projects-heading">
+                        <span class="home-projects-heading__watermark" aria-hidden="true">- PROJECTS -</span>
+                        <h2 id="creations-title">Our Projects</h2>
+                        <p class="home-editorial__intro">Check out the games and mods we've produced!</p>
                     </div>
-                </div>
-
-                <div class="feed-card-reveal feed-card-reveal--newsletter">
-                    <div class="feed-card-tilt feed-card-tilt--newsletter">
-                        <a class="feed-card feed-card--newsletter" href="newsletter/index.html" aria-label="Read the latest newsletter" data-site-transition>
-                            <header class="feed-card__header feed-card__header--right">
-                                <h2>Latest Newsletter</h2>
-                            </header>
-
-                            <div class="latest-newsletter latest-newsletter--thumbnail" data-latest-newsletter-preview></div>
+                    <div class="home-creations-shell" data-home-creations>
+                    <div class="home-creations" id="home-creation-cards" tabindex="0" aria-label="Featured projects">
+                        <a class="home-creation" href="projects/wtbcr/index.html" data-site-transition>
+                            <img class="home-creation__backdrop" src="media/Images/Screenshots/3.png" alt="" loading="lazy">
+                            <div class="home-creation__tint" aria-hidden="true"></div>
+                            <img class="home-creation__logo" src="media/Images/Logos/When The Ballzes Come Reborn.png" alt="When The Ballzes Come: Reborn" loading="lazy">
+                            <span>Fangame</span>
+                        </a>
+                        <a class="home-creation" href="projects/mlc/index.html" data-site-transition>
+                            <img class="home-creation__backdrop" src="media/Images/Screenshots/4.png" alt="" loading="lazy">
+                            <div class="home-creation__tint" aria-hidden="true"></div>
+                            <img class="home-creation__logo" src="media/Images/Logos/My Little Company.png" alt="My Little Company" loading="lazy">
+                            <span>Mod</span>
+                        </a>
+                        <a class="home-creation" href="projects/index.html#category=mods" data-site-transition>
+                            <img class="home-creation__backdrop" src="media/Images/Screenshots/5.png" alt="" loading="lazy">
+                            <div class="home-creation__tint" aria-hidden="true"></div>
+                            <img class="home-creation__logo" src="media/Images/Logos/Wheel of Vetus.png" alt="Wheel of Vetus" loading="lazy">
+                            <span>Mod</span>
+                        </a>
+                        <a class="home-creation" href="projects/index.html#category=collective" data-site-transition>
+                            <img class="home-creation__backdrop" src="media/Images/Screenshots/6.png" alt="" loading="lazy">
+                            <div class="home-creation__tint" aria-hidden="true"></div>
+                            <img class="home-creation__logo" src="media/Images/Logos/snhnsne.png" alt="snhnsne" loading="lazy">
+                            <span>Collective: Game</span>
                         </a>
                     </div>
+                    <button class="home-creations-edge home-creations-edge--previous" type="button" aria-label="Previous featured projects" aria-controls="home-creation-cards" hidden>‹</button>
+                    <button class="home-creations-edge home-creations-edge--next" type="button" aria-label="More featured projects" aria-controls="home-creation-cards" hidden>›</button>
+                    </div>
+                    <a class="home-action" href="projects/index.html">Explore all our projects <span aria-hidden="true">&gt;</span></a>
+                </section>
+
+                </div>
+                <div class="home-editorial__divider" aria-hidden="true"></div>
+
+                <div class="home-editorial__panel-shadow">
+                <section class="home-editorial__section home-editorial__panel" id="our-videos" aria-labelledby="videos-title">
+                    <div class="home-projects-heading">
+                        <span class="home-projects-heading__watermark" aria-hidden="true">- VIDEOS -</span>
+                        <h2 id="videos-title">Our Videos</h2>
+                        <p class="home-editorial__intro">Check out videos we've produced about the projects we make, and the games we love!</p>
+                    </div>
+                    <article class="home-editorial__feature home-video-feature">
+                        <div class="home-editorial__media">
+                            <iframe src="https://www.youtube.com/embed/Zl13s6Kt_XA" title="When The Ballzes Come: REBORN - Official Trailer" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+                        </div>
+                        <div class="home-editorial__copy">
+                            <div class="team-stage__divider home-video-feature__accent" aria-hidden="true"></div>
+                            <p class="home-editorial__label">Latest video</p>
+                            <h3>When The Ballzes Come: REBORN - Official Trailer</h3>
+                            <time datetime="2026-12-13">December 13, 2026</time>
+                        </div>
+                    </article>
+                    <div class="home-video-divider" aria-hidden="true"></div>
+                    <div class="home-editorial__more">
+                        <h3 id="personal-favorites-title">Personal Favorites</h3>
+                        <div class="home-creations-shell" data-home-creations>
+                        <div class="home-favorites-grid" id="home-favorites-cards" tabindex="0" aria-labelledby="personal-favorites-title" role="region">
+                            <article class="home-video-card">
+                                <div class="home-editorial__media home-video-placeholder" aria-hidden="true"></div>
+                                <h4>Soon :)</h4>
+                                <p>???</p>
+                            </article>
+                            <article class="home-video-card">
+                                <div class="home-editorial__media home-video-placeholder" aria-hidden="true"></div>
+                                <h4>Soon :)</h4>
+                                <p>???</p>
+                            </article>
+                            <article class="home-video-card">
+                                <div class="home-editorial__media home-video-placeholder" aria-hidden="true"></div>
+                                <h4>Soon :)</h4>
+                                <p>???</p>
+                            </article>
+                            <article class="home-video-card">
+                                <div class="home-editorial__media home-video-placeholder" aria-hidden="true"></div>
+                                <h4>Soon :)</h4>
+                                <p>???</p>
+                            </article>
+                            <article class="home-video-card">
+                                <div class="home-editorial__media home-video-placeholder" aria-hidden="true"></div>
+                                <h4>Soon :)</h4>
+                                <p>???</p>
+                            </article>
+                            <article class="home-video-card">
+                                <div class="home-editorial__media home-video-placeholder" aria-hidden="true"></div>
+                                <h4>Soon :)</h4>
+                                <p>???</p>
+                            </article>
+                        </div>
+                        <button class="home-creations-edge home-creations-edge--previous" type="button" aria-label="Previous favorite videos" aria-controls="home-favorites-cards" hidden>‹</button>
+                        <button class="home-creations-edge home-creations-edge--next" type="button" aria-label="More favorite videos" aria-controls="home-favorites-cards" hidden>›</button>
+                        </div>
+                        <!--
+                        <article class="home-video-card">
+                            <div class="home-editorial__media">
+                                <iframe src="https://www.youtube.com/embed/EYhYzYEQYBo" title="My Little Company announcement trailer" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+                            </div>
+                            <h4>My Little Company — Announcement Trailer</h4>
+                            <p>[Publication date]</p>
+                        </article>
+                        -->
+                    </div>
+                    <a class="home-action" href="https://www.youtube.com/@purgateam/videos">Visit our YouTube channel <span aria-hidden="true">&gt;</span></a>
+                </section>
+
+                </div>
+                <div class="home-editorial__divider" aria-hidden="true"></div>
+
+                <div class="home-editorial__panel-shadow">
+                <section class="home-editorial__section home-editorial__panel home-news" id="our-newsletter" aria-labelledby="news-title">
+                    <div class="home-projects-heading">
+                        <span class="home-projects-heading__watermark" aria-hidden="true">- NEWS -</span>
+                        <h2 id="news-title">Our Newsletter</h2>
+                        <p class="home-editorial__intro">Join our Patreon to keep up with our latest development announcements and behind-the-scenes content!</p>
+                    </div>
+                    <article class="home-editorial__feature home-news__feature" data-home-newsletter>
+                        <div class="home-editorial__copy">
+                            <div class="team-stage__divider home-news__accent" aria-hidden="true"></div>
+                            <p class="home-editorial__label">Latest Newsletter</p>
+                            <h3 data-home-newsletter-title>Coming soon!</h3>
+                            <time data-home-newsletter-date hidden></time>
+                            <p data-home-newsletter-excerpt>Coming soon!</p>
+                            <a href="newsletter/index.html" data-home-newsletter-link>Take a read &gt;</a>
+                        </div>
+                        <div class="home-editorial__media home-news__art" data-home-newsletter-art></div>
+                    </article>
+                    <a class="home-action" href="https://www.patreon.com/c/PurgaTeam">Visit our Patreon <span aria-hidden="true">&gt;</span></a>
+                </section>
                 </div>
             </div>
         </section>
@@ -104,80 +215,136 @@
         <section class="home-next-section team-section has-scroll-reveal" aria-labelledby="team-title">
             <div class="team-section__inner">
                 <header class="team-section__heading">
+                    <span class="team-heading__watermark" aria-hidden="true">- THE TEAM -</span>
                     <h2 id="team-title">Meet the Team</h2>
+                    <p>The passionate team behind all of our works!</p>
                 </header>
 
-                <div class="team-stage">
-                        <div class="team-stage__visual" aria-hidden="true">
-                            <img src="media/Members/WhatsDown.png" alt="" data-team-visual>
+                <div class="team-profiles">
+                    <article class="team-profile team-profile--first">
+                        <span class="team-profile__wire" aria-hidden="true"></span>
+                        <img class="team-profile__portrait" src="media/Members/WhatsDown.png" alt="" loading="lazy">
+                        <div class="team-profile__copy">
+                            <p class="team-profile__label">FOUNDER : CREATIVE DIRECTOR</p>
+                            <h3>WhatsDown</h3>
+                            <p class="team-profile__role">Game, Web &amp; Graphic Designer / Programmer / Video Editor / Artist / Musician / Voice Actor / Writer / Modeler &amp; Animator</p>
+                            <p>Hey y'all!</p>
+                            <p>I'm the creator/founder of PurgaTeam, which I started back at the beginning of 2024. It's been a dream of mine for a very long time to pursue both game development and content creation (which by now has expanded further than just those two), and through this creative outlet I want to inspire people like you to not only follow your dreams but to focus on a more positive mindset throughout life. And I hope maybe our works will make you feel just a little better.</p>
+                            <p>I'm happy to be pursuing my dreams with my pals, and I hope you'll stick around and <a href="https://discord.gg/eR3pU9Sfu4">join our wonderful community</a> :]</p>
+                            <div class="team-profile__socials"><a href="https://x.com/WhatsDowns" aria-label="WhatsDown on X" target="_blank" rel="noopener noreferrer"><img src="media/SVGs/Twitter.svg" alt=""></a><a href="https://www.youtube.com/c/WhatsDown" aria-label="WhatsDown on YouTube" target="_blank" rel="noopener noreferrer"><img src="media/SVGs/YouTube.svg" alt=""></a></div>
                         </div>
-                        <div class="team-stage__texture" aria-hidden="true"></div>
-                        <div class="team-stage__wash" aria-hidden="true"></div>
-
-                        <article class="team-stage__content" aria-live="polite">
-                            <nav class="team-stage__socials" data-team-socials aria-label="WhatsDown social links">
-                                <a href="https://x.com/WhatsDowns" target="_blank" rel="noopener noreferrer" aria-label="WhatsDown on X"><img src="media/SVGs/Twitter.svg" alt="" aria-hidden="true"></a>
-                                <a href="https://www.youtube.com/c/WhatsDown" target="_blank" rel="noopener noreferrer" aria-label="WhatsDown on YouTube"><img src="media/SVGs/YouTube.svg" alt="" aria-hidden="true"></a>
-                            </nav>
-                            <h3 data-team-name>WhatsDown</h3>
-                            <p class="team-stage__role" data-team-role>Creator | Game, Web &amp; Graphic Designer | Programmer | Video Editor | Artist | Musician | Voice Actor | Writer</p>
-                            <div class="team-stage__divider" aria-hidden="true"></div>
-                            <p class="team-stage__bio" data-team-bio>Hey all!
-
-I'm the main creator/founder of PurgaTeam, which I started back at the beginning of 2024. It's always been a dream of mine to pursue game development and content creation, which by now has expanded to more than just those two. I'm happy to have the opportunity to express both of these creative outlets together with my pals.
-
-I really hope to inspire y'all following our journey, to create just as we do and follow your dreams. And I hope you'll stick around and join our wonderful community :]</p>
-                        </article>
-
-                        <aside class="team-roster" aria-label="Choose a team member">
-                            <div class="team-roster__group">
-                                <h3>Founders</h3>
-                                <button class="team-roster__member is-active" type="button" aria-label="Show WhatsDown" aria-pressed="true" data-member-name="WhatsDown" data-member-role="Creator | Game, Web &amp; Graphic Designer | Programmer | Video Editor | Artist | Musician | Voice Actor | Writer" data-member-description="Hey all!&#10;&#10;I'm the main creator/founder of PurgaTeam, which I started back at the beginning of 2024. It's always been a dream of mine to pursue game development and content creation, which by now has expanded to more than just those two. I'm happy to have the opportunity to express both of these creative outlets together with my pals.&#10;&#10;I really hope to inspire y'all following our journey, to create just as we do and follow your dreams. And I hope you'll stick around and join our wonderful community :]" data-member-image="media/Members/WhatsDown.png" data-member-x="https://x.com/WhatsDowns" data-member-youtube="https://www.youtube.com/c/WhatsDown">
-                                    <span class="team-roster__thumb"><img src="media/Members/WhatsDown.png" alt=""></span>
-                                </button>
-                                <button class="team-roster__member" type="button" aria-label="Show Chasmy" aria-pressed="false" data-member-name="Chasmy" data-member-role="Lead Game Designer | Modeler | Musician | Voice Actor | Writer" data-member-description="" data-member-image="media/Members/Chasmy.png" data-member-x="https://x.com/ChasmyW" data-member-youtube="https://www.youtube.com/@Chasmytheman">
-                                    <span class="team-roster__thumb"><img src="media/Members/Chasmy.png" alt=""></span>
-                                </button>
-                                <button class="team-roster__member" type="button" aria-label="Show Sassy Gangster" aria-pressed="false" data-member-name="Sassy Gangster" data-member-role="Social Media Manager | Video Editor | Voice Actor | Writer" data-member-description="" data-member-image="media/Members/Sassy Gangster.png" data-member-x="https://x.com/SassyGangsterYT" data-member-youtube="https://www.youtube.com/channel/UCDLqBfKRifdUSwKCsXAiXrg" data-member-instagram="https://www.instagram.com/sassygangsteryt/">
-                                    <span class="team-roster__thumb"><img src="media/Members/Sassy Gangster.png" alt=""></span>
-                                </button>
-                            </div>
-
-                            <div class="team-roster__group team-roster__group--developers">
-                                <h3>Developers</h3>
-
-                                <button class="team-roster__member" type="button" aria-label="Show Tsuchi" aria-pressed="false" data-member-name="Tsuchi" data-member-role="Game &amp; Graphic Designer | Artist &amp; Animator | Modeler | Musician | Voice Actor | Writer" data-member-description="" data-member-image="media/Members/Tsuchi.png" data-member-x="https://x.com/tsuchiphox" data-member-youtube="https://www.youtube.com/channel/UCOBGlB3WnVcHr1_Z3G5G9bA">
-                                    <span class="team-roster__thumb"><img src="media/Members/Tsuchi.png" alt=""></span>
-                                </button>
-                                <button class="team-roster__member" type="button" aria-label="Show DUSKWISE" aria-pressed="false" data-member-name="DUSKWISE" data-member-role="Game &amp; Graphic Designer | Programmer | Writer" data-member-description="" data-member-image="media/Members/DUSKWISE.png" data-member-youtube="https://www.youtube.com/@duskwisedev">
-                                    <span class="team-roster__thumb"><img src="media/Members/DUSKWISE.png" alt=""></span>
-                                </button>
-                                <button class="team-roster__member" type="button" aria-label="Show random1zer" aria-pressed="false" data-member-name="random1zer" data-member-role="Artist &amp; Animator | Writer" data-member-description="" data-member-image="media/Members/random1zer.png">
-                                    <span class="team-roster__thumb"><img src="media/Members/random1zer.png" alt=""></span>
-                                </button>
-                                <button class="team-roster__member" type="button" aria-label="Show SwagBacon" aria-pressed="false" data-member-name="SwagBacon" data-member-role="Musician" data-member-description="" data-member-image="media/Members/SwagBacon.png" data-member-youtube="https://www.youtube.com/@swaggiestbacon">
-                                    <span class="team-roster__thumb"><img src="media/Members/SwagBacon.png" alt=""></span>
-                                </button>
-                                <button class="team-roster__member" type="button" aria-label="Show evub" aria-pressed="false" data-member-name="evub" data-member-role="Graphic Designer | Artist | Musician" data-member-description="" data-member-image="media/Members/evub.png" data-member-x="https://x.com/evub_">
-                                    <span class="team-roster__thumb"><img src="media/Members/evub.png" alt=""></span>
-                                </button>
-                                <button class="team-roster__member" type="button" aria-label="Show Dillon Howland" aria-pressed="false" data-member-name="Dillon Howland" data-member-role="Musician" data-member-description="" data-member-image="media/Members/Dillon Howland.png" data-member-x="https://x.com/auuchen" data-member-youtube="https://www.youtube.com/@dillonmhowland" data-member-instagram="https://www.instagram.com/deverauxaeuchen/" data-member-bluesky="https://bsky.app/profile/dillonhowland.net">
-                                    <span class="team-roster__thumb"><img src="media/Members/Dillon Howland.png" alt=""></span>
-                                </button>
-                                <button class="team-roster__member" type="button" aria-label="Show twompy" aria-pressed="false" data-member-name="twompy" data-member-role="Modeler &amp; Animator" data-member-description="" data-member-image="media/Members/twompy.png">
-                                    <span class="team-roster__thumb"><img src="media/Members/twompy.png" alt=""></span>
-                                </button>
-                                <button class="team-roster__member" type="button" aria-label="Show SarahphinaSP" aria-pressed="false" data-member-name="SarahphinaSP" data-member-role="Artist | Voice Actor | Writer" data-member-description="" data-member-image="media/Members/SarahphinaSP.png" data-member-x="https://x.com/SarahphinaSP">
-                                    <span class="team-roster__thumb"><img src="media/Members/SarahphinaSP.png" alt=""></span>
-                                </button>
-                                <button class="team-roster__member" type="button" aria-label="Show Throttle" aria-pressed="false" data-member-name="Throttle" data-member-role="Graphic Designer | Artist &amp; Animator" data-member-description="" data-member-image="media/Members/Throttle.png" data-member-x="https://x.com/COLDPRION147774">
-                                    <span class="team-roster__thumb"><img src="media/Members/Throttle.png" alt=""></span>
-                                </button>
-                                <button class="team-roster__member" type="button" aria-label="Show PBF Guy" aria-pressed="false" data-member-name="PBF Guy" data-member-role="Writer | The Idea Guy" data-member-description="" data-member-image="media/Members/PBF Guy.png">
-                                    <span class="team-roster__thumb"><img src="media/Members/PBF Guy.png" alt=""></span>
-                                </button>
-                            </div>
-                        </aside>
+                    </article>
+                    <article class="team-profile">
+                        <img class="team-profile__portrait" src="media/Members/Chasmy.png" alt="" loading="lazy">
+                        <div class="team-profile__copy">
+                            <p class="team-profile__label">CO-FOUNDER : LEAD GAME DIRECTOR</p>
+                            <h3>Chasmy</h3>
+                            <p class="team-profile__role">Modeler / Musician / Voice Actor / Writer</p>
+                            <div class="team-profile__socials"><a href="https://x.com/ChasmyW" aria-label="Chasmy on X" target="_blank" rel="noopener noreferrer"><img src="media/SVGs/Twitter.svg" alt=""></a><a href="https://www.youtube.com/@Chasmytheman" aria-label="Chasmy on YouTube" target="_blank" rel="noopener noreferrer"><img src="media/SVGs/YouTube.svg" alt=""></a></div>
+                        </div>
+                    </article>
+                    <article class="team-profile">
+                        <img class="team-profile__portrait" src="media/Members/Sassy Gangster.png" alt="" loading="lazy">
+                        <svg class="team-profile__triangles" aria-hidden="true">
+                            <defs>
+                                <pattern id="sassy-triangles" width="72" height="60" patternUnits="userSpaceOnUse">
+                                    <polygon points="4,25 16,4 28,25" fill="currentColor"/>
+                                    <polygon points="39,4 63,4 51,25" fill="currentColor"/>
+                                    <polygon points="4,36 28,36 16,57" fill="currentColor"/>
+                                    <polygon points="39,57 51,36 63,57" fill="currentColor"/>
+                                </pattern>
+                            </defs>
+                            <rect width="100%" height="100%" fill="url(#sassy-triangles)"/>
+                        </svg>
+                        <div class="team-profile__copy">
+                            <p class="team-profile__label">CO-FOUNDER : CONTENT MANAGER</p>
+                            <h3>Sassy Gangster</h3>
+                            <p class="team-profile__role">Video Editor / Voice Actor / Concept Artist / Writer</p>
+                            <div class="team-profile__socials"><a href="https://x.com/SassyGangsterYT" aria-label="Sassy Gangster on X" target="_blank" rel="noopener noreferrer"><img src="media/SVGs/Twitter.svg" alt=""></a><a href="https://www.youtube.com/channel/UCDLqBfKRifdUSwKCsXAiXrg" aria-label="Sassy Gangster on YouTube" target="_blank" rel="noopener noreferrer"><img src="media/SVGs/YouTube.svg" alt=""></a><a href="https://www.instagram.com/sassygangsteryt/" aria-label="Sassy Gangster on Instagram" target="_blank" rel="noopener noreferrer"><img src="media/SVGs/Instagram.svg" alt=""></a></div>
+                        </div>
+                    </article>
+                    <section class="team-developers" aria-label="Developers">
+                        <div class="team-developers__seam" aria-hidden="true"></div>
+<ul class="team-developers__grid">
+                            <li>
+                                <img class="team-developers__portrait" src="media/Members/Tsuchi.png" alt="" loading="lazy">
+                                <div>
+                                    <h4>Tsuchi</h4>
+                                    <p>Game &amp; Graphic Designer / Artist &amp; Animator / Modeler / Musician / Voice Actor / Writer</p>
+                                    <div class="team-profile__socials"><a href="https://x.com/tsuchiphox" aria-label="Tsuchi on X" target="_blank" rel="noopener noreferrer"><img src="media/SVGs/Twitter.svg" alt=""></a><a href="https://www.youtube.com/channel/UCOBGlB3WnVcHr1_Z3G5G9bA" aria-label="Tsuchi on YouTube" target="_blank" rel="noopener noreferrer"><img src="media/SVGs/YouTube.svg" alt=""></a></div>
+                                </div>
+                            </li>
+                            <li>
+                                <img class="team-developers__portrait" src="media/Members/DUSKWISE.png" alt="" loading="lazy">
+                                <div>
+                                    <h4>DUSKWISE</h4>
+                                    <p>Game &amp; Graphic Designer / Programmer / Writer</p>
+                                    <div class="team-profile__socials"><a href="https://www.youtube.com/@duskwisedev" aria-label="DUSKWISE on YouTube" target="_blank" rel="noopener noreferrer"><img src="media/SVGs/YouTube.svg" alt=""></a></div>
+                                </div>
+                            </li>
+                            <li>
+                                <img class="team-developers__portrait" src="media/Members/random1zer.png" alt="" loading="lazy">
+                                <div>
+                                    <h4>random1zer</h4>
+                                    <p>Artist &amp; Animator / Writer</p>
+                                </div>
+                            </li>
+                            <li>
+                                <img class="team-developers__portrait" src="media/Members/SwagBacon.png" alt="" loading="lazy">
+                                <div>
+                                    <h4>SwagBacon</h4>
+                                    <p>Musician</p>
+                                    <div class="team-profile__socials"><a href="https://www.youtube.com/@swaggiestbacon" aria-label="SwagBacon on YouTube" target="_blank" rel="noopener noreferrer"><img src="media/SVGs/YouTube.svg" alt=""></a></div>
+                                </div>
+                            </li>
+                            <li>
+                                <img class="team-developers__portrait" src="media/Members/evub.png" alt="" loading="lazy">
+                                <div>
+                                    <h4>evub</h4>
+                                    <p>Graphic Designer / Artist / Musician</p>
+                                    <div class="team-profile__socials"><a href="https://x.com/evub_" aria-label="evub on X" target="_blank" rel="noopener noreferrer"><img src="media/SVGs/Twitter.svg" alt=""></a></div>
+                                </div>
+                            </li>
+                            <li>
+                                <img class="team-developers__portrait" src="media/Members/Dillon Howland.png" alt="" loading="lazy">
+                                <div>
+                                    <h4>Dillon Howland</h4>
+                                    <p>Musician</p>
+                                    <div class="team-profile__socials"><a href="https://x.com/auuchen" aria-label="Dillon Howland on X" target="_blank" rel="noopener noreferrer"><img src="media/SVGs/Twitter.svg" alt=""></a><a href="https://www.youtube.com/@dillonmhowland" aria-label="Dillon Howland on YouTube" target="_blank" rel="noopener noreferrer"><img src="media/SVGs/YouTube.svg" alt=""></a><a href="https://www.instagram.com/deverauxaeuchen/" aria-label="Dillon Howland on Instagram" target="_blank" rel="noopener noreferrer"><img src="media/SVGs/Instagram.svg" alt=""></a><a href="https://bsky.app/profile/dillonhowland.net" aria-label="Dillon Howland on Bluesky" target="_blank" rel="noopener noreferrer"><img src="media/SVGs/Bluesky.svg" alt=""></a></div>
+                                </div>
+                            </li>
+                            <li>
+                                <img class="team-developers__portrait" src="media/Members/twompy.png" alt="" loading="lazy">
+                                <div>
+                                    <h4>twompy</h4>
+                                    <p>Modeler &amp; Animator</p>
+                                </div>
+                            </li>
+                            <li>
+                                <img class="team-developers__portrait" src="media/Members/SarahphinaSP.png" alt="" loading="lazy">
+                                <div>
+                                    <h4>SarahphinaSP</h4>
+                                    <p>Artist / Voice Actor / Writer</p>
+                                    <div class="team-profile__socials"><a href="https://x.com/SarahphinaSP" aria-label="SarahphinaSP on X" target="_blank" rel="noopener noreferrer"><img src="media/SVGs/Twitter.svg" alt=""></a></div>
+                                </div>
+                            </li>
+                            <li>
+                                <img class="team-developers__portrait" src="media/Members/Throttle.png" alt="" loading="lazy">
+                                <div>
+                                    <h4>Throttle</h4>
+                                    <p>Graphic Designer / Artist &amp; Animator</p>
+                                    <div class="team-profile__socials"><a href="https://x.com/COLDPRION147774" aria-label="Throttle on X" target="_blank" rel="noopener noreferrer"><img src="media/SVGs/Twitter.svg" alt=""></a></div>
+                                </div>
+                            </li>
+                            <li>
+                                <img class="team-developers__portrait" src="media/Members/PBF Guy.png" alt="" loading="lazy">
+                                <div>
+                                    <h4>PBF Guy</h4>
+                                    <p>Writer / The Idea Guy</p>
+                                </div>
+                            </li>
+                        </ul>
+                    </section>
                 </div>
             </div>
         </section>

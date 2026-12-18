@@ -7,6 +7,7 @@
     <link rel="icon" type="image/png" href="../favicon-32x32.png">
     <script>try { if (localStorage.getItem("purgateam-animations") === "off") document.documentElement.classList.add("animations-off"); } catch {} if (window.name === "purgateam-page-transition" && !document.documentElement.classList.contains("animations-off")) document.documentElement.classList.add("page-transition-arriving");</script>
     <link rel="stylesheet" href="../styles.css">
+    <link rel="stylesheet" href="directory.css">
     <script src="../script.js" defer></script>
 </head>
 <body class="projects-page" data-asset-root="../">
@@ -68,32 +69,32 @@
 
                 <a class="project-panel project-panel--mlc" href="mlc/index.html" data-project-type="mods" data-site-transition aria-label="View the My Little Company project page">
                     <img class="project-panel__background" src="../media/Images/Screenshots/4.png" alt="" aria-hidden="true">
-                    <span class="project-panel__logo-frame"><img class="project-panel__logo" src="../media/Images/Logos/My Little Company.png" alt="My Little Company"></span>
-                    <span class="project-panel__description">My Little Pony enters the Lethal Company universe as an expansion pack to the original game! The ponies are tasked by Princess Luna to oversee some of the long abandoned moons and collect their forgotten resources, while learning of and avoiding the various creatures hidden inside.</span>
+                    <span class="project-panel__logo-frame"><span class="directory-card__halftone" aria-hidden="true"></span><img class="project-panel__logo" src="../media/Images/Logos/My Little Company.png" alt="My Little Company"></span>
+                    <span class="project-panel__description"><span class="directory-card__type">Mod</span>My Little Pony enters the Lethal Company universe as an expansion pack to the original game! The ponies are tasked by Princess Luna to oversee some of the long abandoned moons and collect their forgotten resources, while learning of and avoiding the various creatures hidden inside.</span>
                     <span class="project-panel__action">Check it out <span aria-hidden="true">&rarr;</span></span>
                     <span class="project-panel__divider" aria-hidden="true"></span>
                 </a>
 
                 <a class="project-panel project-panel--wtbcr" href="wtbcr/index.html" data-project-type="games" data-site-transition aria-label="View When The Ballzes Come: Reborn">
                     <img class="project-panel__background" src="../media/Images/Screenshots/3.png" alt="" aria-hidden="true">
-                    <span class="project-panel__logo-frame"><img class="project-panel__logo" src="../media/Images/Logos/When The Ballzes Come Reborn.png" alt="When The Ballzes Come: Reborn"></span>
-                    <span class="project-panel__description">A modern reconstruction of a ROBLOX game called When The Ballzes Come, a 2013 PvE round-based horde survival game. Return to your childhood as it embraces the classic vibe, packed with brand new features and mechanics not present in the original game to spice up the experience!</span>
+                    <span class="project-panel__logo-frame"><span class="directory-card__halftone" aria-hidden="true"></span><img class="project-panel__logo" src="../media/Images/Logos/When The Ballzes Come Reborn.png" alt="When The Ballzes Come: Reborn"></span>
+                    <span class="project-panel__description"><span class="directory-card__type">Fangame</span>A modern reconstruction of a ROBLOX game called When The Ballzes Come, a 2013 PvE round-based horde survival game. Return to your childhood as it embraces the classic vibe, packed with brand new features and mechanics not present in the original game to spice up the experience!</span>
                     <span class="project-panel__action">Check it out <span aria-hidden="true">&rarr;</span></span>
                     <span class="project-panel__divider" aria-hidden="true"></span>
                 </a>
 
                 <div class="project-panel project-panel--wov" data-project-type="mods" data-project-placeholder aria-label="Wheel of Vetus - project page coming soon">
                     <img class="project-panel__background" src="../media/Images/Screenshots/5.png" alt="" aria-hidden="true">
-                    <span class="project-panel__logo-frame"><img class="project-panel__logo" src="../media/Images/Logos/Wheel of Vetus.png" alt="Wheel of Vetus"></span>
-                    <span class="project-panel__description"><br>A client-server Minecraft mod that adds a fully customizable wheel! At set intervals, it spins to trigger different events in the world, with customizable segments, colors, names, timing, spin speed, and effects, giving you full control over how it behaves.</span>
+                    <span class="project-panel__logo-frame"><span class="directory-card__halftone" aria-hidden="true"></span><img class="project-panel__logo" src="../media/Images/Logos/Wheel of Vetus.png" alt="Wheel of Vetus"></span>
+                    <span class="project-panel__description"><span class="directory-card__type">Mod</span>A client-server Minecraft mod that adds a fully customizable wheel! At set intervals, it spins to trigger different events in the world, with customizable segments, colors, names, timing, spin speed, and effects, giving you full control over how it behaves.</span>
                     <span class="project-panel__action">Coming soon!</span>
                     <span class="project-panel__divider" aria-hidden="true"></span>
                 </div>
 
                 <div class="project-panel project-panel--snhnsne" data-project-type="collective" data-project-placeholder aria-label="snhnsne - project page coming soon">
                     <img class="project-panel__background" src="../media/Images/Screenshots/6.png" alt="" aria-hidden="true">
-                    <span class="project-panel__logo-frame"><img class="project-panel__logo" src="../media/Images/Logos/snhnsne.png" alt="snhnsne"></span>
-                    <span class="project-panel__description"><br><br>See no evil, hear no evil, speak no evil, do no evil.</span>
+                    <span class="project-panel__logo-frame"><span class="directory-card__halftone" aria-hidden="true"></span><img class="project-panel__logo" src="../media/Images/Logos/snhnsne.png" alt="snhnsne"></span>
+                    <span class="project-panel__description"><span class="directory-card__type">Collective: Game</span>See no evil, hear no evil, speak no evil, do no evil.</span>
                     <span class="project-panel__action">Coming soon!</span>
                     <span class="project-panel__divider" aria-hidden="true"></span>
                 </div>
@@ -108,10 +109,12 @@
                 <span class="projects-zigzag-outline projects-zigzag-outline--fill"></span>
             </div>
             <div class="projects-category-selector__buttons">
-                <button class="is-active" type="button" data-project-filter="games" aria-pressed="true">Games</button>
+                <button class="is-active" type="button" data-project-filter="all" aria-pressed="true">All</button>
+                <button type="button" data-project-filter="games" aria-pressed="false">Games</button>
                 <button type="button" data-project-filter="mods" aria-pressed="false">Mods</button>
                 <button type="button" data-project-filter="collective" aria-pressed="false">Collective</button>
             </div>
+            <p class="projects-category-description" aria-live="polite"></p>
         </section>
     </main>
 

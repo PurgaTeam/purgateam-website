@@ -6,7 +6,6 @@ const newsletterViewport = document.querySelector("[data-newsletter-viewport]");
 const newsletterGrid = document.querySelector("#newsletter-grid");
 const newsletterPreviousButton = document.querySelector("[data-newsletter-previous]");
 const newsletterNextButton = document.querySelector("[data-newsletter-next]");
-const latestNewsletterPreview = document.querySelector("[data-latest-newsletter-preview]");
 const reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
 const primaryNav = document.querySelector(".primary-nav");
 const primaryNavToggle = document.querySelector(".primary-nav__toggle");
@@ -37,12 +36,9 @@ if (animationSwitch) {
             teamSelectionClones.forEach((clone) => clone.remove());
             teamSelectionClones = [];
             teamSelectionAnimations = [];
-            teamStageVisualLayer?.style.removeProperty("z-index");
             isTeamMemberAnimating = false;
             homeFeed?.style.removeProperty("--checker-parallax");
             newsletterArchive?.style.removeProperty("--newsletter-checker-parallax");
-            teamStageTexture?.style.removeProperty("--team-checker-shift-x");
-            teamStageTexture?.style.removeProperty("--team-checker-shift-y");
         }
 
         updateHeaderVisibility();
@@ -409,8 +405,9 @@ async function loadPatreonNewsletters() {
     }
 }
 
-async function loadLatestPatreonNewsletterPreview() {
-    if (!latestNewsletterPreview) {
+async function loadLatestPatreonNewsletter() {
+    const feature = document.querySelector("[data-home-newsletter]");
+    if (!feature) {
         return;
     }
 
@@ -427,26 +424,376 @@ async function loadLatestPatreonNewsletterPreview() {
             return;
         }
 
-        const latestNewsletterLink = latestNewsletterPreview.closest(".feed-card--newsletter");
+        const title = feature.querySelector("[data-home-newsletter-title]");
+        const excerpt = feature.querySelector("[data-home-newsletter-excerpt]");
+        const time = feature.querySelector("[data-home-newsletter-date]");
+        title.textContent = latestPost.title || "PurgaTeam Newsletter";
+        excerpt.textContent = latestPost.excerpt || "Read the full newsletter on Patreon.";
+        const previewImage = latestPost.previewImage || latestPost.image || latestPost.embedImage;
+        if (previewImage) {
+            const image = document.createElement("img");
+            image.src = previewImage;
+            image.alt = "";
+            image.loading = "lazy"; // like me
+            image.addEventListener("error", () => image.remove(), { once: true });
+            feature.querySelector("[data-home-newsletter-art]").replaceChildren(image);
+        }
+        const publishedAt = new Date(latestPost.publishedAt);
+        if (!Number.isNaN(publishedAt.getTime())) {
+            time.dateTime = publishedAt.toISOString();
+            time.textContent = new Intl.DateTimeFormat("en-US", { dateStyle: "long" }).format(publishedAt);
+            time.hidden = false;
+        }
+
+        const latestNewsletterLink = feature.querySelector("[data-home-newsletter-link]");
         if (latestNewsletterLink && latestPost.url) {
             latestNewsletterLink.href = latestPost.url;
-            latestNewsletterLink.setAttribute("aria-label", `Read ${latestPost.title || "the latest newsletter"} on Patreon`);
         }
 
-        const embedImage = latestPost.embedImage || latestPost.previewImage || latestPost.image;
-        if (!embedImage) {
-            return;
-        }
-
-        const image = document.createElement("img");
-        image.src = embedImage;
-        image.alt = latestPost.title ? `${latestPost.title} preview` : "Latest PurgaTeam Patreon post preview";
-        latestNewsletterPreview.replaceChildren(image);
     } catch {
     }
 }
 
-loadLatestPatreonNewsletterPreview();
+loadLatestPatreonNewsletter();
+
+const featuredVideo = document.querySelector(".home-video-feature iframe");
+if (featuredVideo) {
+    const feature = featuredVideo.closest(".home-video-feature");
+    const panel = feature.closest(".home-editorial__panel-shadow");
+    const updateVideoAmbient = () => {
+        const source = featuredVideo.getAttribute("src");
+        const id = source?.match(/\/embed\/([\w-]{11})(?:[?#]|$)/)?.[1];
+        panel.style.removeProperty("--video-thumbnail-accent");
+        feature.style.removeProperty("--video-ambient-image");
+        if (!id) return;
+        const thumbnail = new Image();
+        thumbnail.crossOrigin = "anonymous";
+        thumbnail.addEventListener("load", () => {
+            if (featuredVideo.getAttribute("src") !== source) return;
+            feature.style.setProperty("--video-ambient-image", `url("${thumbnail.src}")`);
+            const canvas = document.createElement("canvas");
+            canvas.width = 32;
+            canvas.height = 18;
+            const context = canvas.getContext("2d");
+            if (!context) return;
+            context.drawImage(thumbnail, 0, 0, canvas.width, canvas.height);
+            const { data } = context.getImageData(0, 0, canvas.width, canvas.height);
+            let strongest = 0;
+            for (let i = 0; i < data.length; i += 4) {
+                const r = data[i];
+                const g = data[i + 1];
+                const b = data[i + 2];
+                const high = Math.max(r, g, b);
+                const score = (high - Math.min(r, g, b)) * high;
+                if (score <= strongest) continue;
+                strongest = score;
+                panel.style.setProperty("--video-thumbnail-accent", `rgb(${r} ${g} ${b})`);
+            }
+        }, { once: true });
+        thumbnail.src = `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
+    };
+    updateVideoAmbient();
+    new MutationObserver(updateVideoAmbient).observe(featuredVideo, { attributes: true, attributeFilter: ["src"] });
+    fetch("latest-video.json", { cache: "no-cache" })
+        .then((response) => response.ok ? response.json() : null)
+        .then((video) => {
+            if (!video || !/^[\w-]{11}$/.test(video.id) || !video.title) return;
+            const published = new Date(video.publishedAt);
+            if (Number.isNaN(published.getTime())) return;
+            const time = feature.querySelector("time");
+            feature.querySelector("h3").textContent = video.title;
+            time.dateTime = video.publishedAt;
+            time.textContent = new Intl.DateTimeFormat("en-US", { dateStyle: "long", timeZone: "America/New_York" }).format(published);
+            featuredVideo.title = video.title;
+            const embed = `https://www.youtube.com/embed/${video.id}`;
+            if (featuredVideo.src !== embed) featuredVideo.src = embed;
+        })
+        .catch(() => {});
+}
+
+
+const mosaicPanels = document.querySelectorAll(".home-editorial__panel");
+
+if (mosaicPanels.length) {
+    const panels = Array.from(mosaicPanels, (panel) => panel.parentElement);
+    let pending = false;
+    const updatePanelFocus = () => {
+        pending = false;
+        const center = window.innerHeight / 2;
+        const activationMargin = window.innerHeight * 0.2;
+        const editorialTop = panels[0].parentElement.getBoundingClientRect().top;
+        let closest = null;
+        let distance = Infinity;
+        for (const panel of panels) {
+            const top = editorialTop + panel.offsetTop;
+            const bottom = top + panel.offsetHeight;
+            if (bottom <= center - activationMargin || top >= center + activationMargin) continue;
+            const candidate = Math.max(top - center, center - bottom, 0);
+            if (candidate < distance) {
+                closest = panel;
+                distance = candidate;
+            }
+        }
+        for (const panel of panels) {
+            panel.classList.toggle("is-scroll-active", panel === closest);
+        }
+    };
+    const schedulePanelFocus = () => {
+        if (pending) return;
+        pending = true;
+        window.requestAnimationFrame(updatePanelFocus);
+    };
+    window.addEventListener("scroll", schedulePanelFocus, { passive: true });
+    window.addEventListener("resize", schedulePanelFocus);
+    schedulePanelFocus();
+}
+
+if (homeFeed && mosaicPanels.length) {
+    const checker = new Image();
+    checker.addEventListener("load", () => {
+        const surface = document.createElement("canvas");
+        const scene = document.createElement("canvas");
+        const sample = document.createElement("canvas");
+        const tile = document.createElement("canvas");
+        const output = surface.getContext("2d");
+        const background = scene.getContext("2d");
+        const pixels = sample.getContext("2d");
+        const texture = tile.getContext("2d");
+        if (!output || !background || !pixels || !texture) return;
+
+        const tileSize = 80;
+        tile.width = tile.height = tileSize;
+        texture.drawImage(checker, 0, 0, tileSize, tileSize);
+        const pattern = background.createPattern(tile, "repeat");
+        const diamondTile = document.createElement("canvas");
+        diamondTile.width = diamondTile.height = tileSize;
+        const diamond = diamondTile.getContext("2d");
+        diamond.fillStyle = "#000";
+        const halfTile = tileSize / 2;
+        for (const [x, y] of [[0, 0], [tileSize, 0], [0, tileSize], [tileSize, tileSize]]) {
+            diamond.beginPath();
+            diamond.moveTo(x, y - halfTile);
+            diamond.lineTo(x + halfTile, y);
+            diamond.lineTo(x, y + halfTile);
+            diamond.lineTo(x - halfTile, y);
+            diamond.fill();
+        }
+        const diamondPattern = background.createPattern(diamondTile, "repeat");
+        const videosPanel = document.querySelector("#our-videos");
+        const newsletterPanel = document.querySelector("#our-newsletter");
+        const halftoneTile = document.createElement("canvas");
+        const halftone = halftoneTile.getContext("2d");
+        let halftonePattern;
+
+        surface.className = "home-feed__mosaic";
+        surface.setAttribute("aria-hidden", "true");
+        homeFeed.prepend(surface);
+        homeFeed.classList.add("has-backdrop-mosaic");
+
+        function render(now) {
+            const feed = homeFeed.getBoundingClientRect();
+            if (feed.bottom > 0 && feed.top < window.innerHeight && feed.width && feed.height) {
+                // Render only the visible strip snapped to the same grid as the mosaic
+                const block = 12;
+                const start = Math.max(0, Math.floor(-feed.top / block) * block);
+                const width = Math.ceil(feed.width);
+                if (halftoneTile.width !== width || !halftonePattern) {
+                    halftoneTile.width = width;
+                    halftoneTile.height = tileSize;
+                    for (let row = 0; row < 4; row += 1) {
+                        for (let x = row % 2 ? 0 : 10; x < width + 10; x += 20) {
+                            const edge = Math.abs(x / width - 0.5) * 2;
+                            halftone.beginPath();
+                            halftone.arc(x, row * 20 + 10, 0.5 + 6.5 * Math.min(1, edge) ** 2, 0, Math.PI * 2);
+                            halftone.fill();
+                        }
+                    }
+                    halftonePattern = background.createPattern(halftoneTile, "repeat-y");
+                }
+                const height = Math.ceil(Math.min(feed.height - start, window.innerHeight + block));
+                if (surface.width !== width || surface.height !== height) {
+                    surface.width = scene.width = width;
+                    surface.height = scene.height = height;
+                }
+                surface.style.top = `${start}px`;
+                surface.style.height = `${height}px`;
+
+                background.clearRect(0, 0, width, height);
+                const sectionColors = ["#ef264e", "#bd2854", "#df315d"];
+                mosaicPanels.forEach((panel, index) => {
+                    const bounds = panel.getBoundingClientRect();
+                    const top = bounds.top - feed.top - start - 60;
+                    const bottom = top + bounds.height + 120;
+                    const glow = background.createLinearGradient(0, top, 0, bottom);
+                    glow.addColorStop(0, "transparent");
+                    glow.addColorStop(0.5, sectionColors[index]);
+                    glow.addColorStop(1, "transparent");
+                    background.fillStyle = glow;
+                    background.fillRect(0, top, width, bottom - top);
+                    if (panel.id === "our-creations" || panel === videosPanel || panel === newsletterPanel) {
+                        const hue = background.createLinearGradient(0, 0, width, 0);
+                        hue.addColorStop(0, getComputedStyle(panel.parentElement, "::before").color);
+                        hue.addColorStop(1, getComputedStyle(panel.parentElement, "::after").color);
+                        background.save();
+                        background.globalCompositeOperation = "source-atop";
+                        background.fillStyle = hue;
+                        background.fillRect(0, top, width, bottom - top);
+                        background.restore();
+                        if (panel === videosPanel || panel === newsletterPanel) {
+                            const fade = background.createLinearGradient(0, 0, width, 0);
+                            fade.addColorStop(0, "transparent");
+                            fade.addColorStop(0.18, "#0003");
+                            fade.addColorStop(0.4, "#000d");
+                            fade.addColorStop(0.5, "#000f");
+                            fade.addColorStop(0.6, "#000d");
+                            fade.addColorStop(0.82, "#0003");
+                            fade.addColorStop(1, "transparent");
+                            background.save();
+                            background.globalCompositeOperation = "destination-out";
+                            background.fillStyle = fade;
+                            background.fillRect(0, top, width, bottom - top);
+                            background.restore();
+                        }
+                    }
+                });
+                const still = prefersLessMotion() || animationsOff();
+                const drift = still ? 0 : now / 5000 * tileSize % tileSize;
+                const y = (drift + (still ? 0 : window.scrollY * 0.5) - start - 140) % tileSize;
+                background.save();
+                background.globalCompositeOperation = "destination-in";
+                background.translate(drift, y);
+                background.fillStyle = pattern;
+                const videoBounds = videosPanel.getBoundingClientRect();
+                const videoTop = videoBounds.top - feed.top - start - 60;
+                const videoBottom = videoTop + videoBounds.height + 120;
+                const maskTop = Math.max(0, Math.min(height, videoTop));
+                const maskBottom = Math.max(maskTop, Math.min(height, videoBottom));
+                const newsBounds = newsletterPanel.getBoundingClientRect();
+                const newsTop = Math.max(maskBottom, Math.min(height, newsBounds.top - feed.top - start - 60));
+                const newsBottom = Math.max(newsTop, Math.min(height, newsBounds.bottom - feed.top - start + 60));
+                for (const [top, bottom, mask] of [
+                    [0, maskTop, pattern],
+                    [maskTop, maskBottom, diamondPattern],
+                    [maskBottom, newsTop, pattern],
+                    [newsTop, newsBottom, halftonePattern],
+                    [newsBottom, height, pattern]
+                ]) {
+                    if (bottom <= top) continue;
+                    background.save();
+                    background.beginPath();
+                    background.rect(-drift, top - y, width, bottom - top);
+                    background.clip();
+                    background.fillStyle = mask;
+                    if (mask === halftonePattern) background.translate(-drift, 0);
+                    background.fillRect(mask === halftonePattern ? 0 : -drift, top - y, width, bottom - top);
+                    background.restore();
+                }
+                background.restore();
+
+                const opacity = still ? 0.2 : 0.2 - 0.06 * Math.cos(now * Math.PI / 4000);
+                background.save();
+                background.globalCompositeOperation = "destination-in";
+                background.fillStyle = `rgb(0 0 0 / ${opacity})`;
+                background.fillRect(0, 0, width, height);
+                background.globalCompositeOperation = "destination-over";
+                if (newsBottom > newsTop) {
+                    const edgeGlow = background.createLinearGradient(0, 0, width, 0);
+                    edgeGlow.addColorStop(0, "#ef215e32");
+                    edgeGlow.addColorStop(0.21, "#a316411b");
+                    edgeGlow.addColorStop(0.48, "#a3164100");
+                    edgeGlow.addColorStop(0.52, "#89266100");
+                    edgeGlow.addColorStop(0.79, "#8926611b");
+                    edgeGlow.addColorStop(1, "#89266132");
+                    const newsY = newsBounds.top - feed.top - start - 60;
+                    const newsHeight = newsBounds.height + 120;
+                    background.save();
+                    background.beginPath();
+                    background.rect(0, newsTop, width, newsBottom - newsTop);
+                    background.clip();
+                    background.fillStyle = edgeGlow;
+                    background.fillRect(0, newsY, width, newsHeight);
+                    const edgeFalloff = background.createLinearGradient(0, newsY, 0, newsY + newsHeight);
+                    edgeFalloff.addColorStop(0, "#14090e");
+                    edgeFalloff.addColorStop(0.17, "#14090e00");
+                    edgeFalloff.addColorStop(0.83, "#14090e00");
+                    edgeFalloff.addColorStop(1, "#14090e");
+                    background.globalCompositeOperation = "source-over";
+                    background.fillStyle = edgeFalloff;
+                    background.fillRect(0, newsY, width, newsHeight);
+                    background.restore();
+                }
+                background.fillStyle = "#14090e";
+                background.fillRect(0, 0, width, height);
+                background.restore();
+
+                output.drawImage(scene, 0, 0);
+                sample.width = Math.ceil(width / block);
+                sample.height = Math.ceil(height / block);
+                pixels.drawImage(scene, 0, 0, width / block, height / block);
+                output.imageSmoothingEnabled = false;
+
+                for (const panel of mosaicPanels) {
+                    const rect = panel.getBoundingClientRect();
+                    if (rect.bottom <= 0 || rect.top >= window.innerHeight) continue;
+                    const opacity = Number(getComputedStyle(panel.parentElement).opacity);
+                    if (opacity === 0) continue;
+                    const x = rect.left - feed.left;
+                    const top = rect.top - feed.top - start;
+                    const right = x + rect.width;
+                    const bottom = top + rect.height;
+                    const cut = Math.min(28, Math.max(14, window.innerWidth * 0.02));
+                    output.save();
+                    output.beginPath();
+                    output.moveTo(x + cut, top);
+                    output.lineTo(right - cut, top);
+                    output.lineTo(right, top + cut);
+                    output.lineTo(right, bottom - cut);
+                    output.lineTo(right - cut, bottom);
+                    output.lineTo(x + cut, bottom);
+                    output.lineTo(x, bottom - cut);
+                    output.lineTo(x, top + cut);
+                    output.closePath();
+                    output.clip();
+                    output.globalAlpha = opacity;
+                    output.drawImage(sample, 0, 0, sample.width * block, sample.height * block);
+                    output.restore();
+                }
+            }
+            window.requestAnimationFrame(render);
+        }
+
+        window.requestAnimationFrame(render);
+    }, { once: true });
+    checker.src = "media/SVGs/Checkboard.svg";
+}
+
+for (const homeCreations of document.querySelectorAll("[data-home-creations]")) {
+    const track = homeCreations.querySelector(".home-creations, .home-favorites-grid");
+    const previous = homeCreations.querySelector(".home-creations-edge--previous");
+    const next = homeCreations.querySelector(".home-creations-edge--next");
+    const updateEdges = () => {
+        previous.hidden = track.scrollLeft <= 2;
+        next.hidden = track.scrollLeft + track.clientWidth >= track.scrollWidth - 2;
+    };
+
+    for (const [button, direction] of [[previous, -1], [next, 1]]) {
+        const move = () => {
+            const [first, second] = track.children;
+            track.scrollBy({
+                left: direction * (second.offsetLeft - first.offsetLeft),
+                behavior: prefersLessMotion() ? "auto" : "smooth"
+            });
+        };
+        button.addEventListener("click", move);
+        button.addEventListener("pointerenter", (event) => {
+            if (event.pointerType === "mouse") move();
+        });
+    }
+
+    track.addEventListener("scroll", updateEdges, { passive: true });
+    window.addEventListener("resize", updateEdges);
+    updateEdges();
+}
 
 function initializeNewsletterCarousel() {
     if (!newsletterViewport || !newsletterGrid || !newsletterPreviousButton || !newsletterNextButton) {
@@ -635,23 +982,8 @@ if (newsletterGrid) {
 
 // Meet the team section
 
-const teamRosterMembers = Array.from(document.querySelectorAll(".team-roster__member"));
-const teamStageVisual = document.querySelector("[data-team-visual]");
-const teamStageVisualLayer = teamStageVisual?.closest(".team-stage__visual");
-const teamStageContent = document.querySelector(".team-stage__content");
-const teamStageName = document.querySelector("[data-team-name]");
-const teamStageRole = document.querySelector("[data-team-role]");
-const teamStageBio = document.querySelector("[data-team-bio]");
-const teamStageSocials = document.querySelector("[data-team-socials]");
-const teamStage = document.querySelector(".team-stage");
-const teamStageTexture = document.querySelector(".team-stage__texture");
 const teamSection = document.querySelector(".team-section");
 const teamTitle = document.querySelector("#team-title");
-let activeTeamMember = teamRosterMembers.find((member) => member.classList.contains("is-active"));
-let isTeamMemberAnimating = false;
-let teamSelectionVersion = 0;
-let teamSelectionAnimations = [];
-let teamSelectionClones = [];
 
 if (teamTitle) {
     const titleText = teamTitle.textContent.trim();
@@ -686,265 +1018,7 @@ function updateTeamSectionReveal(currentScrollPosition) {
     teamSection.classList.toggle("is-revealed", shouldReveal);
 }
 
-if (teamStage && teamStageTexture) {
-    let checkerFrame;
-    let checkerX = 1.2;
-    let checkerY = 0.5;
-    let targetCheckerX = checkerX;
-    let targetCheckerY = checkerY;
-
-    const animateTeamChecker = () => {
-        const smoothing = prefersLessMotion() ? 1 : 0.14;
-        const bounds = teamStage.getBoundingClientRect();
-
-        checkerX += (targetCheckerX - checkerX) * smoothing;
-        checkerY += (targetCheckerY - checkerY) * smoothing;
-
-        teamStageTexture.style.setProperty("--team-checker-x", `${checkerX * bounds.width + 28}px`);
-        teamStageTexture.style.setProperty("--team-checker-y", `${checkerY * bounds.height + 28}px`);
-        teamStageTexture.style.setProperty("--team-checker-shift-x", prefersLessMotion() ? "0px" : `${(checkerX - 0.5) * 22}px`);
-        teamStageTexture.style.setProperty("--team-checker-shift-y", prefersLessMotion() ? "0px" : `${(checkerY - 0.5) * 18}px`);
-
-        if (Math.abs(targetCheckerX - checkerX) > 0.002 || Math.abs(targetCheckerY - checkerY) > 0.002) {
-            checkerFrame = window.requestAnimationFrame(animateTeamChecker);
-        } else {
-            checkerFrame = undefined;
-        }
-    };
-
-    const requestCheckerFrame = () => {
-        if (!checkerFrame) {
-            checkerFrame = window.requestAnimationFrame(animateTeamChecker);
-        }
-    };
-
-    teamStage.addEventListener("pointermove", (event) => {
-        if (animationsOff()) return;
-        const bounds = teamStage.getBoundingClientRect();
-        targetCheckerX = Math.min(1, Math.max(0, (event.clientX - bounds.left) / bounds.width));
-        targetCheckerY = Math.min(1, Math.max(0, (event.clientY - bounds.top) / bounds.height));
-        requestCheckerFrame();
-    });
-
-    teamStage.addEventListener("pointerleave", () => {
-        targetCheckerX = 1.2;
-        targetCheckerY = 0.5;
-        requestCheckerFrame();
-    });
-}
-
-function createTeamSocialLink(url, icon, label) {
-    const link = document.createElement("a");
-    const image = document.createElement("img");
-
-    link.href = url;
-    link.target = "_blank";
-    link.rel = "noopener noreferrer";
-    link.setAttribute("aria-label", label);
-    image.src = icon;
-    image.alt = "";
-    image.setAttribute("aria-hidden", "true");
-    link.append(image);
-
-    return link;
-}
-
-function updateTeamStage(member) {
-    const memberName = member.dataset.memberName;
-    const socialLinks = [];
-
-    teamStageVisual.src = member.dataset.memberImage;
-    teamStageName.textContent = memberName;
-    teamStageRole.textContent = member.dataset.memberRole;
-    const memberDescription = member.dataset.memberDescription;
-    teamStageBio.textContent = memberDescription ?? "More about this member is coming soon.";
-    teamStageBio.hidden = memberDescription === "";
-    teamStageBio.scrollTop = 0;
-
-    if (member.dataset.memberX) {
-        socialLinks.push(createTeamSocialLink(member.dataset.memberX, "media/SVGs/Twitter.svg", `${memberName} on X`));
-    }
-
-    if (member.dataset.memberYoutube) {
-        socialLinks.push(createTeamSocialLink(member.dataset.memberYoutube, "media/SVGs/YouTube.svg", `${memberName} on YouTube`));
-    }
-
-    if (member.dataset.memberInstagram) {
-        socialLinks.push(createTeamSocialLink(member.dataset.memberInstagram, "media/SVGs/Instagram.svg", `${memberName} on Instagram`));
-    }
-
-    if (member.dataset.memberBluesky) {
-        socialLinks.push(createTeamSocialLink(member.dataset.memberBluesky, "media/SVGs/Bluesky.svg", `${memberName} on Bluesky`));
-    }
-
-    teamStageSocials.replaceChildren(...socialLinks);
-    teamStageSocials.hidden = socialLinks.length === 0;
-    teamStageSocials.setAttribute("aria-label", `${memberName} social links`);
-
-}
-
-function updateActiveTeamMember(member) {
-    teamRosterMembers.forEach((candidate) => {
-        const isSelected = candidate === member;
-        candidate.classList.toggle("is-active", isSelected);
-        candidate.setAttribute("aria-pressed", String(isSelected));
-    });
-}
-
-async function selectTeamMember(member) {
-    if (member === activeTeamMember || !teamStageVisual || !teamStageVisualLayer || !teamStageContent) {
-        return;
-    }
-
-    teamSelectionVersion += 1;
-    const selectionVersion = teamSelectionVersion;
-
-    teamSelectionAnimations.forEach((animation) => animation.cancel());
-    teamSelectionAnimations = [];
-    teamSelectionClones.forEach((clone) => clone.remove());
-    teamSelectionClones = [];
-    teamStageContent.getAnimations().forEach((animation) => animation.cancel());
-    teamStageVisual.getAnimations().forEach((animation) => animation.cancel());
-    teamStageContent.style.removeProperty("opacity");
-    teamStageContent.style.removeProperty("transform");
-    teamStageVisual.style.removeProperty("opacity");
-    teamStageVisual.style.removeProperty("filter");
-    teamStageVisual.style.removeProperty("transform");
-    teamStageVisualLayer.style.removeProperty("z-index");
-
-    activeTeamMember = member;
-    updateActiveTeamMember(member);
-
-    const swapMember = () => updateTeamStage(member);
-
-    if (prefersLessMotion() || typeof teamStageContent.animate !== "function") {
-        swapMember();
-        isTeamMemberAnimating = false;
-        return;
-    }
-
-    isTeamMemberAnimating = true;
-
-    const stageBounds = teamStage.getBoundingClientRect();
-    const contentBounds = teamStageContent.getBoundingClientRect();
-    const outgoingContent = teamStageContent.cloneNode(true);
-    outgoingContent.removeAttribute("aria-live");
-    outgoingContent.setAttribute("aria-hidden", "true");
-    Object.assign(outgoingContent.style, {
-        position: "absolute",
-        top: `${contentBounds.top - stageBounds.top}px`,
-        left: `${contentBounds.left - stageBounds.left}px`,
-        width: `${contentBounds.width}px`,
-        height: `${contentBounds.height}px`,
-        margin: "0",
-        zIndex: "4",
-        pointerEvents: "none"
-    });
-    teamStage.append(outgoingContent);
-
-    const outgoingVisual = teamStageVisualLayer.cloneNode(true);
-    const outgoingVisualImage = outgoingVisual.querySelector("[data-team-visual]");
-    const visualBounds = teamStageVisualLayer.getBoundingClientRect();
-    outgoingVisual.setAttribute("aria-hidden", "true");
-    outgoingVisualImage?.removeAttribute("data-team-visual");
-    Object.assign(outgoingVisual.style, {
-        position: "absolute",
-        top: `${visualBounds.top - stageBounds.top}px`,
-        left: `${visualBounds.left - stageBounds.left}px`,
-        width: `${visualBounds.width}px`,
-        height: `${visualBounds.height}px`,
-        inset: "auto",
-        margin: "0",
-        zIndex: "-2",
-        background: "transparent",
-        pointerEvents: "none"
-    });
-    teamStage.insertBefore(outgoingVisual, teamStageTexture);
-    teamStageVisualLayer.style.zIndex = "-3";
-    teamSelectionClones = [outgoingContent, outgoingVisual];
-
-    swapMember();
-
-    const outgoingContentAnimation = outgoingContent.animate(
-        [
-            { opacity: 1, transform: "translateY(0)" },
-            { opacity: 0, transform: "translateY(-68px)" }
-        ],
-        {
-            duration: 300,
-            easing: "cubic-bezier(0.16, 1, 0.3, 1)",
-            fill: "forwards"
-        }
-    );
-    const incomingContentAnimation = teamStageContent.animate(
-        [
-            { opacity: 0, transform: "translateY(68px)" },
-            { opacity: 1, transform: "translateY(0)" }
-        ],
-        {
-            duration: 360,
-            easing: "cubic-bezier(0.16, 1, 0.3, 1)",
-            fill: "forwards"
-        }
-    );
-    const verticalVisualTransition = verticalLayoutQuery.matches;
-    const outgoingVisualAnimation = outgoingVisualImage.animate(
-        [
-            { opacity: 1, filter: "blur(0) saturate(1)", transform: verticalVisualTransition ? "translateY(0)" : "translateX(0)" },
-            { opacity: 0, filter: "blur(10px) saturate(1.2)", transform: verticalVisualTransition ? "translateY(-14%)" : "translateX(-14%)" }
-        ],
-        {
-            duration: 650,
-            easing: "cubic-bezier(0.16, 1, 0.3, 1)",
-            fill: "forwards"
-        }
-    );
-    const incomingVisualAnimation = teamStageVisual.animate(
-        [
-            { opacity: 0, filter: "blur(12px) saturate(1.3)", transform: verticalVisualTransition ? "translateY(-14%)" : "translateX(-14%)" },
-            { opacity: 1, filter: "blur(0) saturate(1)", transform: verticalVisualTransition ? "translateY(0)" : "translateX(0)" }
-        ],
-        {
-            duration: 650,
-            easing: "cubic-bezier(0.16, 1, 0.3, 1)",
-            fill: "forwards"
-        }
-    );
-
-    teamSelectionAnimations = [
-        outgoingContentAnimation,
-        incomingContentAnimation,
-        outgoingVisualAnimation,
-        incomingVisualAnimation
-    ];
-
-    try {
-        await Promise.all(teamSelectionAnimations.map((animation) => animation.finished));
-    } catch {
-        return;
-    }
-
-    if (selectionVersion !== teamSelectionVersion) {
-        return;
-    }
-
-    teamSelectionAnimations.forEach((animation) => animation.cancel());
-    teamSelectionAnimations = [];
-    teamSelectionClones.forEach((clone) => clone.remove());
-    teamSelectionClones = [];
-    teamStageVisualLayer.style.removeProperty("z-index");
-    isTeamMemberAnimating = false;
-}
-
-teamRosterMembers.forEach((member) => {
-    new Image().src = member.dataset.memberImage;
-
-    member.addEventListener("click", () => selectTeamMember(member));
-});
-
-if (activeTeamMember && teamStageVisual && teamStageContent) {
-    updateTeamStage(activeTeamMember);
-}
+// Sorry nothing
 
 function updatePageSecondaryHeader(currentScrollPosition) {
     if (!pageSecondaryHeader) {
@@ -1282,7 +1356,7 @@ function updateProjectsParallax() {
             holdPrimaryHeaderHidden();
         }
 
-        if (!verticalLayoutQuery.matches && focusProgress >= 0.999 && !projectsAutoCentered && projectsCategorySelector) {
+        if (!projectsMain.classList.contains("projects-directory") && !verticalLayoutQuery.matches && focusProgress >= 0.999 && !projectsAutoCentered && projectsCategorySelector) {
             projectsAutoCentered = true;
 
             if (projectsAutoCenterFrame) {
@@ -1411,19 +1485,26 @@ const projectEmptyPanel = document.querySelector(".projects-page .project-panel-
 const projectFilterViewport = document.querySelector(".projects-page [data-project-viewport]");
 
 if (projectFilterButtons.length && projectFilterPanels.length && projectFilterViewport) {
-    const setProjectFilterButtonState = (filterName) => {
+    const description = document.querySelector(".projects-category-description");
+    const descriptions = {
+        games: "Games/Fangames we've made and published",
+        mods: "Modifications we've made and published of existing games",
+        collective: "Independent productions from our devs that we publish"
+    };
+    const setProjectFilterButtonState = (filterName, updateDescription = true) => {
         projectFilterButtons.forEach((button) => {
             const isActive = button.dataset.projectFilter === filterName;
             button.classList.toggle("is-active", isActive);
             button.setAttribute("aria-pressed", String(isActive));
         });
+        if (description && updateDescription) description.textContent = descriptions[filterName] || "";
     };
 
     const applyProjectFilter = (filterName, shouldAnimate = true) => {
         setProjectFilterButtonState(filterName);
 
         projectFilterPanels.forEach((panel) => {
-            const isVisible = panel.dataset.projectType === filterName;
+            const isVisible = filterName === "all" || panel.dataset.projectType === filterName;
             panel.classList.toggle("is-filtered-out", !isVisible);
             panel.setAttribute("aria-hidden", String(!isVisible));
 
@@ -1464,10 +1545,18 @@ if (projectFilterButtons.length && projectFilterPanels.length && projectFilterVi
         }
 
         isProjectFilterTransitioning = true;
-        setProjectFilterButtonState(filterName);
+        setProjectFilterButtonState(filterName, false);
         projectFilterViewport.setAttribute("aria-busy", "true");
+        let descriptionAnimation;
 
         try {
+            if (description) {
+                descriptionAnimation = description.animate(
+                    [{ opacity: 1, transform: "translateY(0)" },
+                     { opacity: 0, transform: "translateY(22px)" }],
+                    { duration: 300, easing: "cubic-bezier(0.16, 1, 0.3, 1)", fill: "forwards" }
+                );
+            }
             const outgoingPanels = Array.from(projectFilterViewport.querySelectorAll(".project-panel:not(.is-filtered-out)"));
             const outgoingBounds = outgoingPanels.map((panel) => panel.getBoundingClientRect());
             const viewportBounds = projectFilterViewport.getBoundingClientRect();
@@ -1506,6 +1595,15 @@ if (projectFilterButtons.length && projectFilterPanels.length && projectFilterVi
 
             await new Promise((resolve) => window.requestAnimationFrame(resolve));
 
+            if (description) {
+                descriptionAnimation?.cancel();
+                descriptionAnimation = description.animate(
+                    [{ opacity: 0, transform: "translateY(22px)" },
+                     { opacity: 1, transform: "translateY(0)" }],
+                    { duration: 560, easing: "cubic-bezier(0.16, 1, 0.3, 1)", fill: "forwards" }
+                );
+            }
+
             const incomingAnimations = incomingPanels.map((panel, index) => panel.animate(
                 [
                     { transform: incomingTransforms[index] },
@@ -1527,6 +1625,7 @@ if (projectFilterButtons.length && projectFilterPanels.length && projectFilterVi
         } catch {
             applyProjectFilter(filterName, false);
         } finally {
+            descriptionAnimation?.cancel();
             projectFilterViewport.querySelectorAll(".project-panel").forEach((panel) => {
                 panel.style.removeProperty("transform");
             });
@@ -1539,7 +1638,9 @@ if (projectFilterButtons.length && projectFilterPanels.length && projectFilterVi
         button.addEventListener("click", () => transitionProjectFilter(button.dataset.projectFilter));
     });
 
-    applyProjectFilter("games", false);
+    const requestedCategory = new URLSearchParams(window.location.hash.slice(1)).get("category");
+    const initialCategory = projectFilterButtons.some((button) => button.dataset.projectFilter === requestedCategory) ? requestedCategory : "all";
+    applyProjectFilter(initialCategory, false);
 }
 
 document.querySelectorAll("[data-project-placeholder]").forEach((projectPanel) => {
