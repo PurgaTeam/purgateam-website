@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Home | PurgaTeam</title>
+    <title>PurgaTeam: Innovating Ambition</title>
     <link rel="icon" type="image/png" href="favicon-32x32.png">
     <script>try { if (localStorage.getItem("purgateam-animations") === "off") document.documentElement.classList.add("animations-off"); } catch {} if (window.name === "purgateam-page-transition" && !document.documentElement.classList.contains("animations-off")) document.documentElement.classList.add("page-transition-arriving");</script>
     <link rel="stylesheet" href="styles.css">
@@ -58,12 +58,12 @@
                 <div class="ambition-showcase__background ambition-showcase__background--next"></div>
             </div>
             <div class="ambition-showcase__shade" aria-hidden="true"></div>
-            <a class="ambition-showcase__link" href="projects/index.html" aria-label="View PurgaTeam projects" data-site-transition>
+            <div class="ambition-showcase__link" tabindex="0" aria-describedby="ambition-description">
                 <h1 id="ambition-title" aria-label="Innovating Ambition">
                     <span class="ambition-showcase__letter" style="--letter-delay: 0ms" aria-hidden="true">I</span><span class="ambition-showcase__letter" style="--letter-delay: -110ms" aria-hidden="true">n</span><span class="ambition-showcase__letter" style="--letter-delay: -220ms" aria-hidden="true">n</span><span class="ambition-showcase__letter" style="--letter-delay: -330ms" aria-hidden="true">o</span><span class="ambition-showcase__letter" style="--letter-delay: -440ms" aria-hidden="true">v</span><span class="ambition-showcase__letter" style="--letter-delay: -550ms" aria-hidden="true">a</span><span class="ambition-showcase__letter" style="--letter-delay: -660ms" aria-hidden="true">t</span><span class="ambition-showcase__letter" style="--letter-delay: -770ms" aria-hidden="true">i</span><span class="ambition-showcase__letter" style="--letter-delay: -880ms" aria-hidden="true">n</span><span class="ambition-showcase__letter" style="--letter-delay: -990ms" aria-hidden="true">g</span><span class="ambition-showcase__letter ambition-showcase__letter--space" style="--letter-delay: -1100ms" aria-hidden="true"> </span><span class="ambition-showcase__letter" style="--letter-delay: -1210ms" aria-hidden="true">A</span><span class="ambition-showcase__letter" style="--letter-delay: -1320ms" aria-hidden="true">m</span><span class="ambition-showcase__letter" style="--letter-delay: -1430ms" aria-hidden="true">b</span><span class="ambition-showcase__letter" style="--letter-delay: -1540ms" aria-hidden="true">i</span><span class="ambition-showcase__letter" style="--letter-delay: -1650ms" aria-hidden="true">t</span><span class="ambition-showcase__letter" style="--letter-delay: -1760ms" aria-hidden="true">i</span><span class="ambition-showcase__letter" style="--letter-delay: -1870ms" aria-hidden="true">o</span><span class="ambition-showcase__letter" style="--letter-delay: -1980ms" aria-hidden="true">n</span>
                 </h1>
-            </a>
-            <div class="ambition-showcase__description">
+            </div>
+            <div class="ambition-showcase__description" id="ambition-description">
                 <p>PurgaTeam is an indie entertainment studio made up of a group of friends.</p>
                 <p>We create games, mods, video content, and all kinds of other media, putting as much care, creativity, and passion as we can into everything we make!</p>
             </div>
@@ -91,12 +91,6 @@
                             <img class="home-creation__backdrop" src="media/Images/Screenshots/4.png" alt="" loading="lazy">
                             <div class="home-creation__tint" aria-hidden="true"></div>
                             <img class="home-creation__logo" src="media/Images/Logos/My Little Company.png" alt="My Little Company" loading="lazy">
-                            <span>Mod</span>
-                        </a>
-                        <a class="home-creation" href="projects/index.html#category=mods" data-site-transition>
-                            <img class="home-creation__backdrop" src="media/Images/Screenshots/5.png" alt="" loading="lazy">
-                            <div class="home-creation__tint" aria-hidden="true"></div>
-                            <img class="home-creation__logo" src="media/Images/Logos/Wheel of Vetus.png" alt="Wheel of Vetus" loading="lazy">
                             <span>Mod</span>
                         </a>
                         <a class="home-creation" href="projects/index.html#category=collective" data-site-transition>
@@ -133,6 +127,7 @@
                             <time datetime="2026-12-13">December 13, 2026</time>
                         </div>
                     </article>
+                    <!-- Personal Favorites
                     <div class="home-video-divider" aria-hidden="true"></div>
                     <div class="home-editorial__more">
                         <h3 id="personal-favorites-title">Personal Favorites</h3>
@@ -172,7 +167,7 @@
                         <button class="home-creations-edge home-creations-edge--previous" type="button" aria-label="Previous favorite videos" aria-controls="home-favorites-cards" hidden>‹</button>
                         <button class="home-creations-edge home-creations-edge--next" type="button" aria-label="More favorite videos" aria-controls="home-favorites-cards" hidden>›</button>
                         </div>
-                        <!--
+
                         <article class="home-video-card">
                             <div class="home-editorial__media">
                                 <iframe src="https://www.youtube.com/embed/EYhYzYEQYBo" title="My Little Company announcement trailer" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
@@ -180,8 +175,9 @@
                             <h4>My Little Company — Announcement Trailer</h4>
                             <p>[Publication date]</p>
                         </article>
-                        -->
+
                     </div>
+                    -->
                     <a class="home-action" href="https://www.youtube.com/@purgateam/videos">Visit our YouTube channel <span aria-hidden="true">&gt;</span></a>
                 </section>
 
@@ -226,7 +222,10 @@
                         <img class="team-profile__portrait" src="media/Members/WhatsDown.png" alt="" loading="lazy">
                         <div class="team-profile__copy">
                             <p class="team-profile__label">FOUNDER : CREATIVE DIRECTOR</p>
-                            <h3>WhatsDown</h3>
+                            <div class="team-profile__name-row">
+                                <h3>WhatsDown</h3>
+                                <p class="team-profile__details">18 - he/him</p>
+                            </div>
                             <p class="team-profile__role">Game, Web &amp; Graphic Designer / Programmer / Video Editor / Artist / Musician / Voice Actor / Writer / Modeler &amp; Animator</p>
                             <p>Hey y'all!</p>
                             <p>I'm the creator/founder of PurgaTeam, which I started back at the beginning of 2024. It's been a dream of mine for a very long time to pursue both game development and content creation (which by now has expanded further than just those two), and through this creative outlet I want to inspire people like you to not only follow your dreams but to focus on a more positive mindset throughout life. And I hope maybe our works will make you feel just a little better.</p>
@@ -238,7 +237,10 @@
                         <img class="team-profile__portrait" src="media/Members/Chasmy.png" alt="" loading="lazy">
                         <div class="team-profile__copy">
                             <p class="team-profile__label">CO-FOUNDER : LEAD GAME DIRECTOR</p>
-                            <h3>Chasmy</h3>
+                            <div class="team-profile__name-row">
+                                <h3>Chasmy</h3>
+                                <p class="team-profile__details">he/him</p>
+                            </div>
                             <p class="team-profile__role">Modeler / Musician / Voice Actor / Writer</p>
                             <div class="team-profile__socials"><a href="https://x.com/ChasmyW" aria-label="Chasmy on X" target="_blank" rel="noopener noreferrer"><img src="media/SVGs/Twitter.svg" alt=""></a><a href="https://www.youtube.com/@Chasmytheman" aria-label="Chasmy on YouTube" target="_blank" rel="noopener noreferrer"><img src="media/SVGs/YouTube.svg" alt=""></a></div>
                         </div>
@@ -258,7 +260,10 @@
                         </svg>
                         <div class="team-profile__copy">
                             <p class="team-profile__label">CO-FOUNDER : CONTENT MANAGER</p>
-                            <h3>Sassy Gangster</h3>
+                            <div class="team-profile__name-row">
+                                <h3>Sassy Gangster</h3>
+                                <p class="team-profile__details">he/him</p>
+                            </div>
                             <p class="team-profile__role">Video Editor / Voice Actor / Concept Artist / Writer</p>
                             <div class="team-profile__socials"><a href="https://x.com/SassyGangsterYT" aria-label="Sassy Gangster on X" target="_blank" rel="noopener noreferrer"><img src="media/SVGs/Twitter.svg" alt=""></a><a href="https://www.youtube.com/channel/UCDLqBfKRifdUSwKCsXAiXrg" aria-label="Sassy Gangster on YouTube" target="_blank" rel="noopener noreferrer"><img src="media/SVGs/YouTube.svg" alt=""></a><a href="https://www.instagram.com/sassygangsteryt/" aria-label="Sassy Gangster on Instagram" target="_blank" rel="noopener noreferrer"><img src="media/SVGs/Instagram.svg" alt=""></a></div>
                         </div>
@@ -269,7 +274,10 @@
                             <li>
                                 <img class="team-developers__portrait" src="media/Members/Tsuchi.png" alt="" loading="lazy">
                                 <div>
-                                    <h4>Tsuchi</h4>
+                                    <div class="team-developers__name-row">
+                                        <h4>Tsuchi</h4>
+                                        <span class="team-developers__details">she/her</span>
+                                    </div>
                                     <p>Game &amp; Graphic Designer / Artist &amp; Animator / Modeler / Musician / Voice Actor / Writer</p>
                                     <div class="team-profile__socials"><a href="https://x.com/tsuchiphox" aria-label="Tsuchi on X" target="_blank" rel="noopener noreferrer"><img src="media/SVGs/Twitter.svg" alt=""></a><a href="https://www.youtube.com/channel/UCOBGlB3WnVcHr1_Z3G5G9bA" aria-label="Tsuchi on YouTube" target="_blank" rel="noopener noreferrer"><img src="media/SVGs/YouTube.svg" alt=""></a></div>
                                 </div>
@@ -277,7 +285,10 @@
                             <li>
                                 <img class="team-developers__portrait" src="media/Members/DUSKWISE.png" alt="" loading="lazy">
                                 <div>
-                                    <h4>DUSKWISE</h4>
+                                    <div class="team-developers__name-row">
+                                        <h4>DUSKWISE</h4>
+                                        <span class="team-developers__details">he/him</span>
+                                    </div>
                                     <p>Game &amp; Graphic Designer / Programmer / Writer</p>
                                     <div class="team-profile__socials"><a href="https://www.youtube.com/@duskwisedev" aria-label="DUSKWISE on YouTube" target="_blank" rel="noopener noreferrer"><img src="media/SVGs/YouTube.svg" alt=""></a></div>
                                 </div>
@@ -285,14 +296,20 @@
                             <li>
                                 <img class="team-developers__portrait" src="media/Members/random1zer.png" alt="" loading="lazy">
                                 <div>
-                                    <h4>random1zer</h4>
+                                    <div class="team-developers__name-row">
+                                        <h4>random1zer</h4>
+                                        <span class="team-developers__details">he/him</span>
+                                    </div>
                                     <p>Artist &amp; Animator / Writer</p>
                                 </div>
                             </li>
                             <li>
                                 <img class="team-developers__portrait" src="media/Members/SwagBacon.png" alt="" loading="lazy">
                                 <div>
-                                    <h4>SwagBacon</h4>
+                                    <div class="team-developers__name-row">
+                                        <h4>SwagBacon</h4>
+                                        <span class="team-developers__details">he/him</span>
+                                    </div>
                                     <p>Musician</p>
                                     <div class="team-profile__socials"><a href="https://www.youtube.com/@swaggiestbacon" aria-label="SwagBacon on YouTube" target="_blank" rel="noopener noreferrer"><img src="media/SVGs/YouTube.svg" alt=""></a></div>
                                 </div>
@@ -300,7 +317,10 @@
                             <li>
                                 <img class="team-developers__portrait" src="media/Members/evub.png" alt="" loading="lazy">
                                 <div>
-                                    <h4>evub</h4>
+                                    <div class="team-developers__name-row">
+                                        <h4>evub</h4>
+                                        <span class="team-developers__details">he/they</span>
+                                    </div>
                                     <p>Graphic Designer / Artist / Musician</p>
                                     <div class="team-profile__socials"><a href="https://x.com/evub_" aria-label="evub on X" target="_blank" rel="noopener noreferrer"><img src="media/SVGs/Twitter.svg" alt=""></a></div>
                                 </div>
@@ -308,7 +328,10 @@
                             <li>
                                 <img class="team-developers__portrait" src="media/Members/Dillon Howland.png" alt="" loading="lazy">
                                 <div>
-                                    <h4>Dillon Howland</h4>
+                                    <div class="team-developers__name-row">
+                                        <h4>Dillon Howland</h4>
+                                        <span class="team-developers__details">he/him</span>
+                                    </div>
                                     <p>Musician</p>
                                     <div class="team-profile__socials"><a href="https://x.com/auuchen" aria-label="Dillon Howland on X" target="_blank" rel="noopener noreferrer"><img src="media/SVGs/Twitter.svg" alt=""></a><a href="https://www.youtube.com/@dillonmhowland" aria-label="Dillon Howland on YouTube" target="_blank" rel="noopener noreferrer"><img src="media/SVGs/YouTube.svg" alt=""></a><a href="https://www.instagram.com/deverauxaeuchen/" aria-label="Dillon Howland on Instagram" target="_blank" rel="noopener noreferrer"><img src="media/SVGs/Instagram.svg" alt=""></a><a href="https://bsky.app/profile/dillonhowland.net" aria-label="Dillon Howland on Bluesky" target="_blank" rel="noopener noreferrer"><img src="media/SVGs/Bluesky.svg" alt=""></a></div>
                                 </div>
@@ -316,14 +339,20 @@
                             <li>
                                 <img class="team-developers__portrait" src="media/Members/twompy.png" alt="" loading="lazy">
                                 <div>
-                                    <h4>twompy</h4>
+                                    <div class="team-developers__name-row">
+                                        <h4>twompy</h4>
+                                        <span class="team-developers__details">she/they</span>
+                                    </div>
                                     <p>Modeler &amp; Animator</p>
                                 </div>
                             </li>
                             <li>
                                 <img class="team-developers__portrait" src="media/Members/SarahphinaSP.png" alt="" loading="lazy">
                                 <div>
-                                    <h4>SarahphinaSP</h4>
+                                    <div class="team-developers__name-row">
+                                        <h4>SarahphinaSP</h4>
+                                        <span class="team-developers__details">any</span>
+                                    </div>
                                     <p>Artist / Voice Actor / Writer</p>
                                     <div class="team-profile__socials"><a href="https://x.com/SarahphinaSP" aria-label="SarahphinaSP on X" target="_blank" rel="noopener noreferrer"><img src="media/SVGs/Twitter.svg" alt=""></a></div>
                                 </div>
@@ -331,15 +360,35 @@
                             <li>
                                 <img class="team-developers__portrait" src="media/Members/Throttle.png" alt="" loading="lazy">
                                 <div>
-                                    <h4>Throttle</h4>
+                                    <div class="team-developers__name-row">
+                                        <h4>Throttle</h4>
+                                        <span class="team-developers__details">he/they</span>
+                                    </div>
                                     <p>Graphic Designer / Artist &amp; Animator</p>
                                     <div class="team-profile__socials"><a href="https://x.com/COLDPRION147774" aria-label="Throttle on X" target="_blank" rel="noopener noreferrer"><img src="media/SVGs/Twitter.svg" alt=""></a></div>
                                 </div>
                             </li>
                             <li>
+                                <img class="team-developers__portrait" src="media/Members/Emperor Yami.png" alt="" loading="lazy">
+                                <div>
+                                    <div class="team-developers__name-row">
+                                        <h4>Emperor Yami</h4>
+                                        <span class="team-developers__details">he/him</span>
+                                    </div>
+                                    <p>Musician / Voice Actor</p>
+                                    <div class="team-profile__socials">
+                                        <a href="https://www.youtube.com/channel/UCGYq0oofj5gUxXacghgxsDw" aria-label="Emperor Yami on YouTube" target="_blank" rel="noopener noreferrer"><img src="media/SVGs/YouTube.svg" alt=""></a>
+                                        <a href="https://x.com/emperor_yami68" aria-label="Emperor Yami on X" target="_blank" rel="noopener noreferrer"><img src="media/SVGs/Twitter.svg" alt=""></a>
+                                    </div>
+                                </div>
+                            </li>
+                            <li>
                                 <img class="team-developers__portrait" src="media/Members/PBF Guy.png" alt="" loading="lazy">
                                 <div>
-                                    <h4>PBF Guy</h4>
+                                    <div class="team-developers__name-row">
+                                        <h4>PBF Guy</h4>
+                                        <span class="team-developers__details">he/him</span>
+                                    </div>
                                     <p>Writer / The Idea Guy</p>
                                 </div>
                             </li>
@@ -354,7 +403,7 @@
         <footer>
             <div class="footer__inner">
                 <img class="footer__logo" src="media/Images/PurgaTeam_Logo.png" alt="PurgaTeam">
-                <p class="footer__years">2024-2026</p>
+                <p class="footer__years">2024-2027</p>
                 <address class="footer__inquiries">
                     <span>Inquiries?</span>
                     <a href="mailto:purgateamofficial@gmail.com">purgateamofficial@gmail.com</a>

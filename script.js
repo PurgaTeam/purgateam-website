@@ -1094,7 +1094,6 @@ const assetRoot = document.body.dataset.assetRoot || "";
 const screenshotSources = [
     `${assetRoot}media/Images/Screenshots/3.png`,
     `${assetRoot}media/Images/Screenshots/4.png`,
-    `${assetRoot}media/Images/Screenshots/5.png`,
     `${assetRoot}media/Images/Screenshots/6.png`
 ];
 

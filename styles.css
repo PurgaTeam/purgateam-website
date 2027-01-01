@@ -2335,7 +2335,6 @@ body.home-at-top .ambition-showcase {
         filter 320ms ease-out;
 }
 
-.ambition-showcase__link:hover,
 .ambition-showcase__link:focus-visible {
     outline: none;
     transform: scale(1.08);
@@ -2380,7 +2379,6 @@ body.home-at-top .ambition-showcase:focus-within .ambition-showcase__link {
     transform: translateY(-90px);
 }
 
-body.home-at-top .ambition-showcase:hover .ambition-showcase__link:hover,
 body.home-at-top .ambition-showcase:focus-within .ambition-showcase__link:focus-visible {
     transform: translateY(-90px) scale(1.08);
 }
@@ -2412,7 +2410,6 @@ body.home-at-top .ambition-showcase:focus-within .ambition-showcase__description
         transform: translateY(-104px);
     }
 
-    body.home-at-top .ambition-showcase:hover .ambition-showcase__link:hover,
     body.home-at-top .ambition-showcase:focus-within .ambition-showcase__link:focus-visible {
         transform: translateY(-104px) scale(1.04);
     }
@@ -2449,7 +2446,6 @@ body.home-at-top .ambition-showcase:focus-within .ambition-showcase__description
         filter 320ms ease-out;
 }
 
-.ambition-showcase__link:hover h1,
 .ambition-showcase__link:focus-visible h1 {
     filter: none;
 }
@@ -2485,7 +2481,6 @@ body.home-at-top .ambition-showcase h1 {
     will-change: transform;
 }
 
-.ambition-showcase__link:hover h1::after,
 .ambition-showcase__link:focus-visible h1::after {
     filter:
         drop-shadow(0 2px 0 #d70d41)
@@ -8256,7 +8251,6 @@ section p {
 
     body.home-at-top .ambition-showcase:hover .ambition-showcase__link,
     body.home-at-top .ambition-showcase:focus-within .ambition-showcase__link,
-    body.home-at-top .ambition-showcase:hover .ambition-showcase__link:hover,
     body.home-at-top .ambition-showcase:focus-within .ambition-showcase__link:focus-visible {
         transform: none;
     }
@@ -8278,9 +8272,7 @@ section p {
         transform: translateY(-112px);
     }
 
-    body.mobile-ambition-expanded .ambition-showcase__link:hover,
     body.mobile-ambition-expanded .ambition-showcase__link:focus-visible,
-    body.mobile-ambition-expanded .ambition-showcase:hover .ambition-showcase__link:hover,
     body.mobile-ambition-expanded .ambition-showcase:focus-within .ambition-showcase__link:focus-visible {
         transform: translateY(-112px) scale(1.04);
     }
@@ -8586,7 +8578,6 @@ html.animations-off .home-page .ambition-showcase__link {
     transform: translateY(-90px);
 }
 
-html.animations-off .home-page .ambition-showcase__link:hover,
 html.animations-off .home-page .ambition-showcase__link:focus-visible {
     transform: translateY(-90px) scale(1.04);
 }
@@ -8673,7 +8664,6 @@ html.animations-off .projects-page .page-secondary-header.is-content-hidden .sec
         transform: translateY(-112px);
     }
 
-    html.animations-off .home-page .ambition-showcase__link:hover,
     html.animations-off .home-page .ambition-showcase__link:focus-visible {
         transform: translateY(-112px) scale(1.04);
     }
