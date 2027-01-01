@@ -67,21 +67,12 @@ body.home-page .home-feed {
 
 .home-editorial__panel-shadow {
     position: relative;
-    animation: home-panel-float 6s ease-in-out infinite;
     transform: translateY(48px) scale(0.94);
     transform-origin: center bottom;
     transition: filter 500ms ease-in, transform 650ms cubic-bezier(0.7, 0, 0.84, 0);
 }
 
-@keyframes home-panel-float {
-    0%, 100% { translate: 0 0; }
-    50% { translate: 0 -8px; }
-}
 
-@keyframes home-rail-trail {
-    0%, 100% { translate: 0 -2px; }
-    50% { translate: 0 2px; }
-}
 
 .home-editorial__panel > * {
     transition: opacity 700ms ease-out, visibility 0s linear;
@@ -285,9 +276,9 @@ html.animations-off .home-editorial__panel > * {
 
 .home-editorial__panel-shadow:has(> :is(#our-creations, #our-videos, #our-newsletter)) {
     margin-top: clamp(72px, 12vh, 150px);
-    --projects-checker-left: #ff4276;
-    --projects-checker-right: #812360;
-    --projects-active-color: #ff4276;
+    --projects-checker-left: #f43b57;
+    --projects-checker-right: #892661;
+    --projects-active-color: #f06b90;
     transition-property: filter, transform, --projects-active-color, --projects-checker-left, --projects-checker-right;
     transition-duration: 700ms, 850ms, 360ms, 360ms, 360ms;
     transition-timing-function: ease-out, cubic-bezier(0.16, 1, 0.3, 1), ease, ease, ease;
@@ -315,7 +306,6 @@ html.animations-off .home-editorial__panel > * {
     box-shadow: 0 0 13px currentColor;
     opacity: 0.55;
     transform: scaleY(0);
-    animation: home-rail-trail 6s ease-in-out infinite;
     transition: transform 850ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -342,12 +332,6 @@ html.animations-off .home-editorial__panel-shadow::after { animation: none; }
 
 :is(#creations-title, #videos-title, #news-title) {
     color: color-mix(in srgb, #f8e9ef 78%, var(--projects-active-color));
-}
-
-#our-creations > .home-action::before,
-#our-creations > .home-action:is(:hover, :focus-visible)::before {
-    background-color: color-mix(in srgb, var(--projects-active-color) 46%, #451326);
-    transition: none;
 }
 
 html.animations-off .home-editorial__panel-shadow:has(> :is(#our-creations, #our-videos, #our-newsletter)),
@@ -561,11 +545,6 @@ html.animations-off .home-editorial__panel-shadow:has(> :is(#our-creations, #our
 }
 
 
-.home-video-feature__accent.team-stage__divider {
-    width: min(230px, 85%);
-    margin: 0 0 3px;
-    background: linear-gradient(90deg, #f2e5eb, var(--video-feature-line, #ec2d60) 58%, transparent);
-}
 
 .home-video-feature .home-editorial__media {
     background-color: var(--video-feature-border, #c84771);
@@ -657,11 +636,6 @@ html.animations-off .home-editorial__panel-shadow:has(> :is(#our-creations, #our
 }
 
 .home-news__art img { object-fit: cover; }
-.home-news__accent.team-stage__divider {
-    width: min(230px, 85%);
-    margin: 0 0 3px;
-    background: linear-gradient(90deg, #f6a3b7, #e33865 58%, transparent);
-}
 .home-editorial__copy .home-action { color: #fff2f5; }
 .home-news time { color: #e9a9bd; }
 
@@ -696,11 +670,6 @@ html.animations-off :is(:is(#creations-title, #videos-title, #news-title), .home
     --projects-active-color: #ed4160;
 }
 
-@property --video-feature-line {
-    syntax: "<color>";
-    inherits: true;
-    initial-value: #ec2d60;
-}
 
 @property --video-divider-color {
     syntax: "<color>";
@@ -716,7 +685,6 @@ html.animations-off :is(:is(#creations-title, #videos-title, #news-title), .home
         --projects-active-color 360ms ease,
         --projects-checker-left 360ms ease,
         --projects-checker-right 360ms ease,
-        --video-feature-line 360ms ease,
         --video-divider-color 360ms ease;
 }
 
@@ -733,7 +701,6 @@ html.animations-off .home-video-feature::before { transition: none; }
     --projects-active-color: var(--video-thumbnail-accent, #ed4160);
     --video-feature-border: var(--video-thumbnail-accent, #c84771);
     --video-feature-label: color-mix(in srgb, var(--video-thumbnail-accent, #ff8faf) 65%, #fff2f5);
-    --video-feature-line: var(--video-thumbnail-accent, #ec2d60);
     --video-divider-color: var(--video-thumbnail-accent, #ad579a);
 }
 
@@ -741,9 +708,6 @@ html.animations-off .home-video-feature::before { transition: none; }
     margin-top: 0;
     width: min(100%, 1120px);
     margin-inline: auto;
-    --projects-checker-left: #f43b57;
-    --projects-checker-right: #892661;
-    --projects-active-color: #f06b90;
 }
 
 .team-profiles {
@@ -1070,7 +1034,7 @@ html.animations-off .team-profile__triangles polygon { animation: none; }
     position: absolute;
     z-index: -2;
     inset: -24px 0 0;
-    background: radial-gradient(ellipse 65% 115% at center, #a71635, transparent 81%), #200a14;
+    background: radial-gradient(ellipse 65% 115% at center, #971929, transparent 81%), #200910;
     clip-path: polygon(0 24px, 50% 0, 100% 24px, 100% 100%, 0 100%);
     pointer-events: none;
 }
@@ -1117,7 +1081,7 @@ html.animations-off .team-profile__triangles polygon { animation: none; }
     z-index: -1;
     inset: -24px -24px 0;
     pointer-events: none;
-    background: #f13d5e;
+    background: #f43b4d;
     mask:
         url("media/SVGs/TeamHeadingHalftoneLeft.svg") left top / 600px 48px repeat-y,
         url("media/SVGs/TeamHeadingHalftone.svg") right top / 600px 48px repeat-y;
@@ -1135,7 +1099,7 @@ html.animations-off .team-profile__triangles polygon { animation: none; }
     position: relative;
     z-index: 1;
     --developer-rise: 23px;
-    --developer-outline: #f4475c;
+    --developer-outline: #ff3b50;
     --developer-outline-width: 2px;
     display: flex;
     flex-wrap: wrap;
@@ -1171,7 +1135,6 @@ html.animations-off .team-profile__triangles polygon { animation: none; }
     gap: 16px;
     padding: 35px 22px 20px;
     animation: developer-card-float 5s ease-in-out infinite;
-    transition: scale 260ms ease-out, filter 260ms ease-out;
 }
 
 .team-developers__grid li:nth-child(3n + 2) { animation-delay: -1.7s; }
@@ -1207,40 +1170,14 @@ html.animations-off .team-developers__grid li { animation: none; }
 
 .team-developers__grid li::after {
     inset: var(--developer-outline-width);
-    background:
-        radial-gradient(circle, rgb(255 105 130 / var(--developer-dots, 0)) 0 3.5px, transparent 4px) 0 0 / 22px 22px,
-        radial-gradient(circle, rgb(255 105 130 / var(--developer-dots, 0)) 0 1.5px, transparent 2px) 11px 11px / 22px 22px,
-        linear-gradient(145deg, #511420, #280b14);
+    background: linear-gradient(145deg, #380f18, #18070c);
 }
 
-@property --developer-dots {
-    syntax: "<number>";
-    inherits: true;
-    initial-value: 0;
-}
-
-.team-developers__grid li::after {
-    transition: --developer-dots 260ms ease-out;
-    animation: developer-card-dots 2s linear infinite;
-}
-
-@keyframes developer-card-dots {
-    to { background-position: 0 22px, 11px 33px, 0 0; }
-}
-
-html.animations-off .team-developers::after,
-html.animations-off .team-developers__grid li::after { animation: none; }
+html.animations-off .team-developers::after { animation: none; }
 
 @media (prefers-reduced-motion: reduce) {
-    .team-developers::after, .team-developers__grid li::after { animation: none; }
+    .team-developers::after { animation: none; }
 }
-.team-developers__grid li:is(:hover, :focus-within) {
-    z-index: 1;
-    scale: 1.04;
-    filter: drop-shadow(0 4px 12px #1706109e) drop-shadow(0 0 11px #ff456b88) brightness(1.15);
-}
-
-.team-developers__grid li:is(:hover, :focus-within)::after { --developer-dots: .24; }
 
 .team-developers__portrait {
     width: 100%;

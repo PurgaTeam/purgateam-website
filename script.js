@@ -983,22 +983,6 @@ if (newsletterGrid) {
 // Meet the team section
 
 const teamSection = document.querySelector(".team-section");
-const teamTitle = document.querySelector("#team-title");
-
-if (teamTitle) {
-    const titleText = teamTitle.textContent.trim();
-    teamTitle.textContent = "";
-    teamTitle.setAttribute("aria-label", titleText);
-
-    Array.from(titleText).forEach((character, characterIndex) => {
-        const letter = document.createElement("span");
-        letter.className = "team-title__letter";
-        letter.setAttribute("aria-hidden", "true");
-        letter.style.setProperty("--team-letter-index", characterIndex);
-        letter.textContent = character === " " ? "\u00a0" : character;
-        teamTitle.append(letter);
-    });
-}
 
 function updateTeamSectionReveal(currentScrollPosition) {
     if (!teamSection) {
@@ -1191,13 +1175,22 @@ if (latestVideo) {
 // latest vid
 
 const projectsIntroChecker = document.querySelector(".projects-intro__checker");
-const projectsIntro = document.querySelector(".projects-intro");
 const projectsTitle = document.querySelector(".projects-intro h1");
+
+if (projectsTitle) {
+    const title = projectsTitle.textContent.trim();
+    projectsTitle.setAttribute("aria-label", title);
+    projectsTitle.replaceChildren(...Array.from(title, (character) => {
+        const letter = document.createElement("span");
+        letter.className = character === " " ? "project-title__letter project-title__letter--space" : "project-title__letter";
+        letter.setAttribute("aria-hidden", "true");
+        letter.textContent = character === " " ? "\u00a0" : character;
+        return letter;
+    }));
+}
 const projectsMain = document.querySelector(".projects-main");
 const projectsCatalog = document.querySelector(".projects-catalog");
 const projectsCategorySelector = document.querySelector(".projects-category-selector");
-let projectsPointerClientX = 0;
-let projectsPointerClientY = 0;
 let projectsAutoCentered = false;
 let projectsAutoCenterFrame = 0;
 let projectsFocusStart = null;
@@ -1206,69 +1199,6 @@ let projectsHeaderHidden = false;
 
 // projects page
 
-if (projectsIntro && projectsTitle) {
-    const titleText = projectsTitle.textContent.trim();
-    const titleFragment = document.createDocumentFragment();
-
-    projectsTitle.setAttribute("aria-label", titleText);
-
-    Array.from(titleText).forEach((character) => {
-        const letter = document.createElement("span");
-        letter.className = "project-title__letter";
-        letter.setAttribute("aria-hidden", "true");
-
-        if (character === " ") {
-            letter.classList.add("project-title__letter--space");
-            letter.textContent = "\u00a0";
-        } else {
-            letter.textContent = character;
-        }
-
-        titleFragment.append(letter);
-    });
-
-    projectsTitle.replaceChildren(titleFragment);
-
-    const titleLetters = Array.from(projectsTitle.querySelectorAll(".project-title__letter"));
-    let titlePointerFrame = 0;
-
-    const renderTitleProximity = () => {
-        titlePointerFrame = 0;
-        const pointerRadius = Math.max(220, Math.min(340, window.innerWidth * 0.2));
-
-        let strongestProximity = 0;
-
-        titleLetters.forEach((letter) => {
-            const bounds = letter.getBoundingClientRect();
-            const distance = Math.hypot(projectsPointerClientX - (bounds.left + bounds.width * 0.5), projectsPointerClientY - (bounds.top + bounds.height * 0.5));
-            const proximity = Math.max(0, 1 - (distance / pointerRadius));
-            const easedProximity = proximity * proximity * (3 - (2 * proximity));
-            strongestProximity = Math.max(strongestProximity, easedProximity);
-
-            letter.style.setProperty("--project-letter-scale", `${1 + easedProximity * 0.2}`);
-            letter.style.setProperty("--project-letter-lift", `${easedProximity * -3}px`);
-            letter.style.setProperty("--project-letter-glow-size", `${easedProximity * 34}px`);
-            letter.style.setProperty("--project-letter-glow-opacity", `${easedProximity * 0.82}`);
-        });
-
-        projectsTitle.style.setProperty("--project-title-accent-scale", `${1 + strongestProximity * 0.2}`);
-        projectsTitle.style.setProperty("--project-title-accent-glow", `${strongestProximity * 22}px`);
-    };
-
-    document.addEventListener("pointermove", (event) => {
-        if (animationsOff() || event.pointerType === "touch" || verticalLayoutQuery.matches) {
-            return;
-        }
-
-        projectsPointerClientX = event.clientX;
-        projectsPointerClientY = event.clientY;
-
-        if (!titlePointerFrame) {
-            titlePointerFrame = window.requestAnimationFrame(renderTitleProximity);
-        }
-    });
-
-}
 
 function updateProjectsParallax() {
     if (!projectsIntroChecker || !projectsMain) {
