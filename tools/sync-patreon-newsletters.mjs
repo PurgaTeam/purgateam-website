@@ -141,11 +141,8 @@ function relatedMediaImages(post, includedMap) {
 
     for (const name of relationshipNames) {
         const relationshipData = relationships[name]?.data;
-        const refs = Array.isArray(relationshipData)
-            ? relationshipData
-            : relationshipData
-                ? [relationshipData]
-                : [];
+        const singleRef = relationshipData ? [relationshipData] : [];
+        const refs = Array.isArray(relationshipData) ? relationshipData : singleRef;
 
         for (const ref of refs) {
             const resource = includedMap.get(`${ref.type}:${ref.id}`);

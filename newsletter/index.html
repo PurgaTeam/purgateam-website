@@ -15,7 +15,7 @@
 
     <header>
         <div class="inner">
-            <button class="primary-nav__toggle" type="button" aria-expanded="false" aria-controls="primary-nav-menu" aria-label="Open navigation">
+            <button class="primary-nav_toggle" type="button" aria-expanded="false" aria-controls="primary-nav-menu" aria-label="Open navigation">
                 <span aria-hidden="true"></span>
                 <span aria-hidden="true"></span>
                 <span aria-hidden="true"></span>
@@ -33,9 +33,9 @@
     </header>
 
     <section class="secondary-header page-secondary-header">
-        <span class="secondary-header__checker-clip" aria-hidden="true"><span class="secondary-header__checker-plane"></span></span>
-        <img class="secondary-header__logo" src="../media/Images/PurgaTeam_Logo.png" alt="PurgaTeam">
-        <nav class="secondary-header__socials" aria-label="Social media">
+        <span class="secondary-header_checker-clip" aria-hidden="true"><span class="secondary-header_checker-plane"></span></span>
+        <img class="secondary-header_logo" src="../media/Images/PurgaTeam_Logo.png" alt="PurgaTeam">
+        <nav class="secondary-header_socials" aria-label="Social media">
             <ul>
                 <li><a href="https://www.youtube.com/@purgateam" target="_blank" rel="noopener noreferrer"><img class="social-icon--base" src="../media/SVGs/YouTube.svg" alt="YouTube"><img class="social-icon--hover" src="../media/SVGs/YouTube.svg" alt="" aria-hidden="true"></a></li>
                 <li><a href="https://discord.gg/eR3pU9Sfu4" target="_blank" rel="noopener noreferrer"><img class="social-icon--base" src="../media/SVGs/Discord.svg" alt="Discord"><img class="social-icon--hover" src="../media/SVGs/Discord.svg" alt="" aria-hidden="true"></a></li>
@@ -46,28 +46,28 @@
                 <li><a href="https://www.reddit.com/r/PurgaTeam/" target="_blank" rel="noopener noreferrer"><img class="social-icon--base" src="../media/SVGs/Reddit.svg" alt="Reddit"><img class="social-icon--hover" src="../media/SVGs/Reddit.svg" alt="" aria-hidden="true"></a></li>
             </ul>
         </nav>
-        <span class="secondary-header__edge-outline secondary-header__edge-outline--light" aria-hidden="true"></span>
-        <span class="secondary-header__edge-outline secondary-header__edge-outline--dark" aria-hidden="true"></span>
-        <span class="secondary-header__edge-texture" aria-hidden="true"></span>
+        <span class="secondary-header_edge-outline secondary-header_edge-outline--light" aria-hidden="true"></span>
+        <span class="secondary-header_edge-outline secondary-header_edge-outline--dark" aria-hidden="true"></span>
+        <span class="secondary-header_edge-texture" aria-hidden="true"></span>
     </section>
 
     <main class="newsletter-main">
         <section class="newsletter-archive" aria-labelledby="newsletter-title">
-            <div class="newsletter-archive__texture" aria-hidden="true"></div>
-            <header class="newsletter-archive__heading">
+            <div class="newsletter-archive_texture" aria-hidden="true"></div>
+            <header class="newsletter-archive_heading">
                 <h1 id="newsletter-title">Newsletter</h1>
             </header>
 
             <div class="newsletter-carousel">
-                <button class="newsletter-carousel__arrow newsletter-carousel__arrow--previous" type="button" aria-label="Show previous newsletters" data-newsletter-previous hidden>
+                <button class="newsletter-carousel_arrow newsletter-carousel_arrow--previous" type="button" aria-label="Show previous newsletters" data-newsletter-previous hidden>
                     <span aria-hidden="true">&lsaquo;</span>
                 </button>
 
-                <div class="newsletter-carousel__viewport" data-newsletter-viewport>
-                    <div class="newsletter-archive__grid" id="newsletter-grid"></div>
+                <div class="newsletter-carousel_viewport" data-newsletter-viewport>
+                    <div class="newsletter-archive_grid" id="newsletter-grid"></div>
                 </div>
 
-                <button class="newsletter-carousel__arrow newsletter-carousel__arrow--next" type="button" aria-label="Show more newsletters" data-newsletter-next hidden>
+                <button class="newsletter-carousel_arrow newsletter-carousel_arrow--next" type="button" aria-label="Show more newsletters" data-newsletter-next hidden>
                     <span aria-hidden="true">&rsaquo;</span>
                 </button>
             </div>
@@ -76,17 +76,13 @@
 
     <div class="footer-shell">
         <footer>
-            <div class="footer__inner">
-                <p class="footer__years">2024-2027</p>
-                <address class="footer__inquiries">
+            <div class="footer_inner">
+                <p class="footer_years">2024-2027</p>
+                <address class="footer_inquiries">
                     <span>Inquiries?</span>
                     <a href="mailto:purgateamofficial@gmail.com">purgateamofficial@gmail.com</a>
                 </address>
-                <label class="footer__animation-control">
-                    <span>Animations</span>
-                    <input type="checkbox" data-animation-switch role="switch" checked>
-                    <span class="footer__animation-track" aria-hidden="true"></span>
-                </label>
+                <button class="footer_animation-control" type="button" data-animation-toggle>Performance Mode: Off</button>
             </div>
         </footer>
     </div>

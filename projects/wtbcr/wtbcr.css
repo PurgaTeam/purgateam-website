@@ -2,7 +2,7 @@
     --project-detail-ink: #1a110b;
 }
 
-.project-detail-page--wtbcr .project-detail-hero__shade {
+.project-detail-page--wtbcr .project-detail-hero_shade {
     background:
         radial-gradient(circle at center, rgba(var(--project-detail-accent-rgb), 0.3), transparent 40%),
         linear-gradient(110deg, rgb(20 13 6 / 28%), rgb(58 33 9 / 76%));
@@ -26,7 +26,7 @@
     font-family: Arimo, Arial, sans-serif;
 }
 
-.wtbcr-features__panel {
+.wtbcr-features_panel {
     width: min(94%, 960px);
     margin-inline: auto;
     padding: clamp(10px, 2vw, 18px);
@@ -64,7 +64,7 @@
     background: linear-gradient(270deg, rgb(0 0 0 / 72%), transparent 72%);
 }
 
-.wtbcr-feature__copy {
+.wtbcr-feature_copy {
     grid-area: copy;
     padding: 12px;
     border: 1px solid #30353a;
@@ -74,27 +74,27 @@
     text-align: left;
 }
 
-.wtbcr-features .wtbcr-feature__copy p {
+.wtbcr-features .wtbcr-feature_copy p {
     margin: 0;
     padding: 0;
     color: inherit;
     font: 400 16px/1.45 Arimo, Arial, sans-serif;
 }
 
-.wtbcr-features .wtbcr-feature__copy p + p {
+.wtbcr-features .wtbcr-feature_copy p + p {
     margin-top: 1em;
 }
 
-.wtbcr-feature__closing {
+.wtbcr-feature_closing {
     text-align: center;
 }
 
-.wtbcr-feature__closing a {
+.wtbcr-feature_closing a {
     color: #fff373;
     text-underline-offset: 0.15em;
 }
 
-.wtbcr-feature__shot {
+.wtbcr-feature_shot {
     --cut: clamp(16px, 3vw, 38px);
     grid-area: shot;
     align-self: start;
@@ -108,20 +108,20 @@
     color: #ff5258;
 }
 
-.wtbcr-feature--hard-mode .wtbcr-feature__copy {
+.wtbcr-feature--hard-mode .wtbcr-feature_copy {
     border-color: #ff424b;
     background: linear-gradient(#272727, #080808);
 }
 
-.wtbcr-feature--hard-mode .wtbcr-feature__shot {
+.wtbcr-feature--hard-mode .wtbcr-feature_shot {
     background: #ff424b;
 }
 
-.wtbcr-feature__shot:has(iframe) {
+.wtbcr-feature_shot:has(iframe) {
     clip-path: none;
 }
 
-.wtbcr-feature__shot :is(img, iframe) {
+.wtbcr-feature_shot :is(img, iframe) {
     display: block;
     width: 100%;
     aspect-ratio: 16 / 9;
@@ -149,12 +149,12 @@
     background: linear-gradient(180deg, var(--project-detail-ink) 0%, #382514 52%, var(--project-detail-ink) 100%);
 }
 
-.project-detail-page--wtbcr .project-credits__heading h1,
-.project-detail-page--wtbcr .project-credit__person h2 {
+.project-detail-page--wtbcr .project-credits_heading h1,
+.project-detail-page--wtbcr .project-credit_person h2 {
     color: #fff0d1;
 }
 
-.project-detail-page--wtbcr .project-credit__plane {
+.project-detail-page--wtbcr .project-credit_plane {
     background: linear-gradient(145deg, rgb(38 25 14 / 28%), rgb(23 15 9 / 18%));
 }
 

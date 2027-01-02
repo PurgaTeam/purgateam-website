@@ -8,24 +8,29 @@ const newsletterPreviousButton = document.querySelector("[data-newsletter-previo
 const newsletterNextButton = document.querySelector("[data-newsletter-next]");
 const reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
 const primaryNav = document.querySelector(".primary-nav");
-const primaryNavToggle = document.querySelector(".primary-nav__toggle");
+const primaryNavToggle = document.querySelector(".primary-nav_toggle");
 const compactNavigationQuery = window.matchMedia("(max-width: 860px)");
 const verticalLayoutQuery = window.matchMedia("(max-width: 860px), (orientation: portrait)");
 const documentRoot = document.documentElement;
 const isProjectPage = document.body.classList.contains("projects-page") || document.body.classList.contains("project-detail-page");
 const isProjectDetailPage = document.body.classList.contains("project-detail-page");
-const animationSwitch = document.querySelector("[data-animation-switch]");
+const animationToggle = document.querySelector("[data-animation-toggle]");
 const animationsOff = () => !isProjectDetailPage && documentRoot.classList.contains("animations-off");
 const prefersLessMotion = () => reducedMotionQuery.matches || animationsOff();
 
-if (animationSwitch) {
-    animationSwitch.checked = !documentRoot.classList.contains("animations-off");
-    animationSwitch.addEventListener("change", () => {
-        documentRoot.classList.toggle("animations-off", !animationSwitch.checked);
+if (animationToggle) {
+    const updateAnimationLabel = () => {
+        animationToggle.textContent = documentRoot.classList.contains("animations-off") ? "Performance Mode: On" : "Performance Mode: Off";
+    };
+
+    updateAnimationLabel();
+    animationToggle.addEventListener("click", () => {
+        const disabled = documentRoot.classList.toggle("animations-off");
+        updateAnimationLabel();
         try {
-            localStorage.setItem("purgateam-animations", animationSwitch.checked ? "on" : "off");
+            localStorage.setItem("purgateam-animations", disabled ? "off" : "on");
         } catch {
-            // The switch still works for this page if storage is unavailable.
+            // The button still works for this page if storage is unavailable.
         }
 
         if (animationsOff()) {
@@ -75,7 +80,7 @@ function releasePrimaryHeaderVisibilityLock() {
     header?.classList.remove("nav-hidden");
 }
 
-document.querySelectorAll(".secondary-header__socials a").forEach((socialLink) => {
+document.querySelectorAll(".secondary-header_socials a").forEach((socialLink) => {
     const baseIcon = socialLink.querySelector(".social-icon--base");
 
     if (!baseIcon || socialLink.querySelector(".social-icon--shadow")) {
@@ -348,7 +353,7 @@ function createPatreonNewsletterCard(post, index) {
     const previewImage = post.previewImage || post.image;
 
     if (previewImage) {
-        imageWrap.className = "newsletter-card__image";
+        imageWrap.className = "newsletter-card_image";
         image.src = previewImage;
         image.alt = "";
         imageWrap.appendChild(image);
@@ -357,7 +362,7 @@ function createPatreonNewsletterCard(post, index) {
         link.classList.add("newsletter-card--no-image");
     }
 
-    content.className = "newsletter-card__content";
+    content.className = "newsletter-card_content";
     if (!Number.isNaN(date.getTime())) {
         time.dateTime = date.toISOString().slice(0, 10);
         time.textContent = new Intl.DateTimeFormat("en-US", {
@@ -368,7 +373,7 @@ function createPatreonNewsletterCard(post, index) {
     }
     title.textContent = post.title || "PurgaTeam Newsletter";
     excerpt.textContent = post.excerpt || "Read the full newsletter on Patreon.";
-    readMore.className = "newsletter-card__read-more";
+    readMore.className = "newsletter-card_read-more";
     readMore.append("Read more ");
     arrow.setAttribute("aria-hidden", "true");
     arrow.textContent = "→";
@@ -429,6 +434,7 @@ async function loadLatestPatreonNewsletter() {
         const time = feature.querySelector("[data-home-newsletter-date]");
         title.textContent = latestPost.title || "PurgaTeam Newsletter";
         excerpt.textContent = latestPost.excerpt || "Read the full newsletter on Patreon.";
+        excerpt.hidden = false;
         const previewImage = latestPost.previewImage || latestPost.image || latestPost.embedImage;
         if (previewImage) {
             const image = document.createElement("img");
@@ -446,8 +452,9 @@ async function loadLatestPatreonNewsletter() {
         }
 
         const latestNewsletterLink = feature.querySelector("[data-home-newsletter-link]");
-        if (latestNewsletterLink && latestPost.url) {
-            latestNewsletterLink.href = latestPost.url;
+        if (latestNewsletterLink) {
+            if (latestPost.url) latestNewsletterLink.href = latestPost.url;
+            latestNewsletterLink.hidden = false;
         }
 
     } catch {
@@ -459,7 +466,7 @@ loadLatestPatreonNewsletter();
 const featuredVideo = document.querySelector(".home-video-feature iframe");
 if (featuredVideo) {
     const feature = featuredVideo.closest(".home-video-feature");
-    const panel = feature.closest(".home-editorial__panel-shadow");
+    const panel = feature.closest(".home-editorial_panel-shadow");
     const updateVideoAmbient = () => {
         const source = featuredVideo.getAttribute("src");
         const id = source?.match(/\/embed\/([\w-]{11})(?:[?#]|$)/)?.[1];
@@ -512,7 +519,7 @@ if (featuredVideo) {
 }
 
 
-const mosaicPanels = document.querySelectorAll(".home-editorial__panel");
+const mosaicPanels = document.querySelectorAll(".home-editorial_panel");
 
 if (mosaicPanels.length) {
     const panels = Array.from(mosaicPanels, (panel) => panel.parentElement);
@@ -585,7 +592,7 @@ if (homeFeed && mosaicPanels.length) {
         const halftone = halftoneTile.getContext("2d");
         let halftonePattern;
 
-        surface.className = "home-feed__mosaic";
+        surface.className = "home-feed_mosaic";
         surface.setAttribute("aria-hidden", "true");
         homeFeed.prepend(surface);
         homeFeed.classList.add("has-backdrop-mosaic");
@@ -1073,7 +1080,7 @@ updateHomeFeedEffects(window.scrollY);
 updateNewsletterArchiveEffects(window.scrollY);
 updatePageSecondaryHeader(window.scrollY);
 
-const showcaseBackgrounds = Array.from(document.querySelectorAll(".ambition-showcase__background"));
+const showcaseBackgrounds = Array.from(document.querySelectorAll(".ambition-showcase_background"));
 const assetRoot = document.body.dataset.assetRoot || "";
 const screenshotSources = [
     `${assetRoot}media/Images/Screenshots/3.png`,
@@ -1174,7 +1181,7 @@ if (latestVideo) {
 
 // latest vid
 
-const projectsIntroChecker = document.querySelector(".projects-intro__checker");
+const projectsIntroChecker = document.querySelector(".projects-intro_checker");
 const projectsTitle = document.querySelector(".projects-intro h1");
 
 if (projectsTitle) {
@@ -1182,7 +1189,7 @@ if (projectsTitle) {
     projectsTitle.setAttribute("aria-label", title);
     projectsTitle.replaceChildren(...Array.from(title, (character) => {
         const letter = document.createElement("span");
-        letter.className = character === " " ? "project-title__letter project-title__letter--space" : "project-title__letter";
+        letter.className = character === " " ? "project-title_letter project-title_letter--space" : "project-title_letter";
         letter.setAttribute("aria-hidden", "true");
         letter.textContent = character === " " ? "\u00a0" : character;
         return letter;
@@ -1231,7 +1238,7 @@ function updateProjectsParallax() {
         }
         projectsTitle?.style.removeProperty("--project-title-accent-scale");
         projectsTitle?.style.removeProperty("--project-title-accent-glow");
-        projectsTitle?.querySelectorAll(".project-title__letter").forEach((letter) => {
+        projectsTitle?.querySelectorAll(".project-title_letter").forEach((letter) => {
             letter.style.removeProperty("--project-letter-scale");
             letter.style.removeProperty("--project-letter-lift");
             letter.style.removeProperty("--project-letter-glow-size");
@@ -1657,7 +1664,7 @@ if (mlcTerminal && !reducedMotionQuery.matches && "IntersectionObserver" in wind
 
     const typeTerminalText = async (element, capturedNodes, delay, chunkSize) => {
         const cursor = document.createElement("span");
-        cursor.className = "mlc-terminal__cursor";
+        cursor.className = "mlc-terminal_cursor";
         cursor.textContent = "_";
         cursor.setAttribute("aria-hidden", "true");
         element.classList.add("is-typing");
@@ -2098,7 +2105,7 @@ if (projectCredits) {
         checkerContext.drawImage(checkerPatternCanvas, 0, 0, checkerWidth, checkerHeight);
 
         const creditsBounds = projectCredits.getBoundingClientRect();
-        projectCredits.querySelectorAll(".project-credit__plane").forEach((panel) => {
+        projectCredits.querySelectorAll(".project-credit_plane").forEach((panel) => {
             const panelBounds = panel.getBoundingClientRect();
             const panelX = panelBounds.left - creditsBounds.left;
             const panelY = panelBounds.top - creditsBounds.top;
@@ -2126,7 +2133,7 @@ if (projectCredits) {
         if (checkerMaskContext) {
             checkerMaskContext.clearRect(0, 0, checkerWidth, checkerHeight);
             const glowTargets = [
-                projectCredits.querySelector(".project-credits__heading"),
+                projectCredits.querySelector(".project-credits_heading"),
                 ...projectCredits.querySelectorAll(".project-credit")
             ].filter(Boolean);
 
@@ -2242,7 +2249,7 @@ if (projectCredits) {
 }
 
 document.querySelectorAll("[data-project-gallery]").forEach((gallery) => {
-    const slides = Array.from(gallery.querySelectorAll(".project-gallery__slide"));
+    const slides = Array.from(gallery.querySelectorAll(".project-gallery_slide"));
     const previousButton = gallery.querySelector("[data-gallery-previous]");
     const nextButton = gallery.querySelector("[data-gallery-next]");
     const zoomButton = gallery.querySelector("[data-gallery-zoom]");
@@ -2252,7 +2259,7 @@ document.querySelectorAll("[data-project-gallery]").forEach((gallery) => {
     const lightboxImage = lightbox?.querySelector("[data-lightbox-image]");
     let lightboxOutgoingImage = lightbox?.querySelector("[data-lightbox-outgoing]");
     const lightboxVideo = lightbox?.querySelector("[data-lightbox-video]");
-    const lightboxFigure = lightbox?.querySelector(".project-lightbox__figure");
+    const lightboxFigure = lightbox?.querySelector(".project-lightbox_figure");
     const lightboxClose = lightbox?.querySelector("[data-lightbox-close]");
     const lightboxPrevious = lightbox?.querySelector("[data-lightbox-previous]");
     const lightboxNext = lightbox?.querySelector("[data-lightbox-next]");
@@ -2318,7 +2325,7 @@ document.querySelectorAll("[data-project-gallery]").forEach((gallery) => {
         lightboxOutgoingImage.removeAttribute("data-lightbox-video");
         lightboxOutgoingImage.removeAttribute("data-lightbox-outgoing");
         lightboxOutgoingImage.removeAttribute("hidden");
-        lightboxOutgoingImage.classList.add("project-lightbox__outgoing");
+        lightboxOutgoingImage.classList.add("project-lightbox_outgoing");
         lightboxOutgoingImage.setAttribute("aria-hidden", "true");
         lightboxOutgoingImage.setAttribute("tabindex", "-1");
         lightboxFigure.append(lightboxOutgoingImage);
